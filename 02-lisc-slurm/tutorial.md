@@ -276,14 +276,16 @@ cat count_sequences_1234567.out
 ```
 
 ```text
+##LiSC job info: the temporary directory of your job is also available read-only until 3 days after job end on the login nodes (login01/login02) under this path: /lisc/slurm/node-g06/tmp/slurm-1234567
 This job runs on:
-node-b07
+node-g06.lisc
 Number of sequences:
 15
 Job finished.
 ```
 
-The first lines show the name of the **compute node** that ran your job. Yours is probably a different node. It is **not** `login01`: the work happened somewhere else.
+- The first line starting with `##LiSC job info` is added by LiSC, not by your script. You can ignore it for now.
+- The next lines show the name of the **compute node** that ran your job. Yours is probably a different node. It is **not** `login01`: the work happened somewhere else.
 
 > [!TIP]
 > **Checkpoint:** your log file says `15` and `Job finished.` You have run your first job on a cluster!
@@ -299,13 +301,14 @@ sacct -j 1234567
 ```text
 JobID           JobName  Partition    Account  AllocCPUS      State ExitCode
 ------------ ---------- ---------- ---------- ---------- ---------- --------
-1234567      count_seq+  xeon_0384  yourgroup          1  COMPLETED      0:0
-1234567.bat+      batch             yourgroup          1  COMPLETED      0:0
+1234567      count_seq+ zen4_0768+  yourgroup          1  COMPLETED      0:0
+1234567.bat+      batch              yourgroup          1  COMPLETED      0:0
 ```
 
 - **State** `COMPLETED` means the job finished without an error.
 - **ExitCode** `0:0` also means "no error".
 - A **partition** is a group of compute nodes. On LiSC, SLURM chooses it for you.
+- **Account** is the name of your research group on LiSC.
 - The `+` at the end of a name means the name was cut short to fit the table.
 
 ## Step 10: Cancel a job
@@ -390,8 +393,9 @@ cat seqkit_stats_1234569.out
 ```
 
 ```text
+##LiSC job info: the temporary directory of your job is also available read-only ...
 This job runs on:
-node-b07
+node-g06.lisc
 file                     format  type  num_seqs  sum_len  min_len  avg_len  max_len
 ../data/sequences.fasta  FASTA   DNA         15    1,766       73    117.7      142
 Job finished.
