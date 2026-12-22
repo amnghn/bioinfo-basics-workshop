@@ -1,0 +1,31 @@
+Lab notebook: tree and cress samples, spring 2025
+=================================================
+2025-04-03 Collected leaves from S01 (oak) and S02 (beech).
+2025-04-03 Leaves stored in silica gel. Weather dry and sunny.
+2025-04-04 DNA extraction for S01 and S02. Both look good.
+2025-04-10 Collected S03 (cress) and S04 (oak).
+2025-04-11 DNA extraction for S03 and S04.
+2025-04-11 S04 extraction failed. Not enough leaf tissue.
+2025-04-14 Repeated DNA extraction for S04. Good result this time.
+2025-04-17 Collected S05 (beech) in the Wienerwald.
+2025-04-18 PCR for S01 to S05. All bands visible on the gel.
+2025-05-02 Collected S06 (oak) and S07 (cress).
+2025-05-03 S07 leaves were very small. Used two plants.
+2025-05-05 DNA extraction for S05, S06 and S07.
+2025-05-05 Low dna yield for S07. Will try again.
+2025-05-08 Collected S08 (beech) and S09 (oak).
+2025-05-09 DNA extraction for S07 again. Better yield.
+2025-05-12 PCR for S06 to S09. S08 failed.
+2025-05-13 PCR for S08 repeated with new primers. Worked.
+2025-05-15 Collected S10 (cress) in the Wienerwald.
+2025-05-22 Collected S11 (beech) near the Lobau.
+2025-05-23 DNA extraction for S08 to S11.
+2025-06-05 Collected S12 (oak) and S13 (cress).
+2025-06-06 Freezer alarm at night. All samples safe.
+2025-06-12 Collected S14 (beech) and S15 (oak).
+2025-06-13 DNA extraction for S12 to S15.
+2025-06-16 PCR for S10 to S15. S13 failed.
+2025-06-17 PCR for S13 repeated. Worked.
+2025-06-20 All 15 samples sent for sequencing.
+2025-07-01 Sequences received. Saved as sequences.fasta.
+2025-07-02 Sample sheet updated. Saved as samples.csv.

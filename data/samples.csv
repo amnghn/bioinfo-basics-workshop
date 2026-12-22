@@ -1,0 +1,16 @@
+sample_id,species,location,date,collector
+S01,Quercus robur,Wienerwald,2025-04-03,Anna
+S02,Fagus sylvatica,Lainzer Tiergarten,2025-04-03,Ben
+S03,Arabidopsis thaliana,Donauinsel,2025-04-10,Anna
+S04,Quercus robur,Lobau,2025-04-10,Chen
+S05,Fagus sylvatica,Wienerwald,2025-04-17,Ben
+S06,Quercus robur,Lobau,2025-05-02,Chen
+S07,Arabidopsis thaliana,Wienerwald,2025-05-02,Anna
+S08,Fagus sylvatica,Donauinsel,2025-05-08,Ben
+S09,Quercus robur,Lainzer Tiergarten,2025-05-08,Chen
+S10,Arabidopsis thaliana,Wienerwald,2025-05-15,Anna
+S11,Fagus sylvatica,Lobau,2025-05-22,Ben
+S12,Quercus robur,Donauinsel,2025-06-05,Chen
+S13,Arabidopsis thaliana,Lainzer Tiergarten,2025-06-05,Anna
+S14,Fagus sylvatica,Wienerwald,2025-06-12,Ben
+S15,Quercus robur,Lobau,2025-06-12,Chen
