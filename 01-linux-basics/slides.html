@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 1: Linux and Bash basics</title>
+<style>
+  :root {
+    --accent: #00796b;
+    --accent-light: #e0f2f1;
+    --text: #1a1a1a;
+    --muted: #5f6368;
+    --warn: #b71c1c;
+    --warn-light: #ffebee;
+    --code-bg: #f3f4f6;
+    --line: #d0d7de;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #ffffff;
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  .slide {
+    display: none;
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    padding: 6vh 8vw 10vh;
+    font-size: clamp(18px, 2.3vw, 30px);
+    line-height: 1.5;
+    overflow: auto;
+  }
+  .slide.active { display: flex; flex-direction: column; justify-content: center; }
+  h1 { font-size: 2.1em; line-height: 1.2; margin: 0 0 0.3em; color: var(--accent); }
+  h2 { font-size: 1.5em; line-height: 1.25; margin: 0 0 0.7em; color: var(--accent); }
+  p { margin: 0 0 0.7em; }
+  ul, ol { margin: 0 0 0.7em; padding-left: 1.2em; }
+  li { margin-bottom: 0.35em; }
+  .sub { color: var(--muted); font-size: 0.9em; }
+  .small { font-size: 0.8em; }
+  code, pre, .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; }
+  code { background: var(--code-bg); padding: 0.05em 0.3em; border-radius: 4px; font-size: 0.92em; }
+  pre {
+    background: var(--code-bg);
+    border-left: 6px solid var(--accent);
+    padding: 0.6em 0.9em;
+    margin: 0 0 0.8em;
+    font-size: 0.82em;
+    line-height: 1.45;
+    overflow-x: auto;
+    border-radius: 4px;
+  }
+  pre .out { color: var(--muted); }
+  pre .cm { color: var(--accent); }
+  .box { border: 2px solid var(--accent); border-radius: 10px; padding: 0.5em 0.8em; background: var(--accent-light); }
+  .warn { border: 3px solid var(--warn); background: var(--warn-light); color: var(--warn); border-radius: 10px; padding: 0.6em 0.9em; font-weight: 600; }
+  .flow { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4em; margin: 0.4em 0 0.9em; }
+  .flow .node { border: 2px solid var(--accent); border-radius: 10px; padding: 0.45em 0.7em; background: var(--accent-light); text-align: center; min-width: 5em; }
+  .flow .node b { display: block; color: var(--accent); }
+  .flow .node span { font-size: 0.75em; color: var(--muted); }
+  .flow .arrow { font-size: 1.5em; color: var(--accent); padding: 0 0.1em; }
+  table { border-collapse: collapse; margin: 0 0 0.8em; font-size: 0.9em; }
+  th, td { border-bottom: 1px solid var(--line); padding: 0.3em 0.8em 0.3em 0; text-align: left; vertical-align: top; }
+  th { color: var(--accent); }
+  .cols { display: flex; gap: 4vw; flex-wrap: wrap; }
+  .cols > div { flex: 1 1 18em; }
+  .parts { display: flex; gap: 0.6em; flex-wrap: wrap; align-items: flex-start; margin-bottom: 0.8em; }
+  .parts .part { text-align: center; }
+  .parts .part .mono { display: block; font-size: 1.4em; padding: 0.2em 0.5em; border: 2px solid var(--accent); border-radius: 8px; background: var(--accent-light); }
+  .parts .part span { font-size: 0.75em; color: var(--muted); }
+  .big { font-size: 1.3em; }
+  .accent { color: var(--accent); font-weight: 700; }
+  .counter {
+    position: fixed; right: 2vw; bottom: 2vh;
+    font-size: 16px; color: var(--muted);
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+  }
+  .nav { position: fixed; left: 2vw; bottom: 1.5vh; display: flex; gap: 8px; }
+  .nav button {
+    font-size: 16px; padding: 4px 12px; border: 1px solid var(--line);
+    background: #ffffff; color: var(--muted); border-radius: 6px; cursor: pointer;
+  }
+  .nav button:hover { border-color: var(--accent); color: var(--accent); }
+  @media print {
+    .slide { display: block; position: relative; page-break-after: always; height: 100vh; }
+    .nav, .counter { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 1. Title and learning goals -->
+<section class="slide">
+  <h1>Part 1: Linux and Bash basics</h1>
+  <p class="sub">Bioinformatics basics workshop · 70 minutes</p>
+  <p>By the end of this part you can:</p>
+  <ul>
+    <li>move between folders in a terminal</li>
+    <li>create, copy, move and delete files</li>
+    <li>look inside files and search them</li>
+    <li>join commands together with a pipe</li>
+    <li>write and run a tiny Bash script</li>
+  </ul>
+  <p class="small sub">Use the left and right arrow keys to move between slides.</p>
+</section>
+
+<!-- 2. What is Linux -->
+<section class="slide">
+  <h2>What is Linux?</h2>
+  <p><b>Linux</b> is an <b>operating system</b>, like Windows or macOS.</p>
+  <p>An operating system is the basic software that runs a computer.</p>
+  <p>Why bioinformatics uses Linux:</p>
+  <ul>
+    <li>Most bioinformatics tools are made for Linux.</li>
+    <li>Computing clusters, like LiSC, run Linux.</li>
+    <li>You type commands, so you can save them and repeat your work exactly.</li>
+  </ul>
+</section>
+
+<!-- 3. Terminal, shell, Bash -->
+<section class="slide">
+  <h2>Terminal, shell and Bash</h2>
+  <div class="flow">
+    <div class="node"><b>You</b><span>type a command</span></div>
+    <div class="arrow">→</div>
+    <div class="node"><b>Terminal</b><span>the window</span></div>
+    <div class="arrow">→</div>
+    <div class="node"><b>Shell</b><span>reads and runs it</span></div>
+    <div class="arrow">→</div>
+    <div class="node"><b>Computer</b><span>does the work</span></div>
+  </div>
+  <ul>
+    <li><b>Terminal</b>: the window where you type.</li>
+    <li><b>Shell</b>: the program that understands your command and runs it.</li>
+    <li><b>Bash</b>: the most common shell. We use Bash today.</li>
+    <li><b>Prompt</b>: the text before your cursor. It means "I am ready".</li>
+  </ul>
+  <pre><span class="out">[yourname@login01 ~]$</span> <span class="cm">← the prompt</span></pre>
+</section>
+
+<!-- 4. Parts of a command -->
+<section class="slide">
+  <h2>The parts of a command</h2>
+  <div class="parts">
+    <div class="part"><span class="mono">ls</span><span>command<br>what to do</span></div>
+    <div class="part"><span class="mono">-l</span><span>option<br>how to do it</span></div>
+    <div class="part"><span class="mono">data</span><span>argument<br>what to do it to</span></div>
+  </div>
+  <ul>
+    <li>Options usually start with a minus sign: <code>-l</code>.</li>
+    <li>Put spaces between the parts.</li>
+    <li>Capital letters matter: <code>Data</code> and <code>data</code> are different.</li>
+    <li>Press <b>Enter</b> to run the command.</li>
+  </ul>
+</section>
+
+<!-- 5. File system tree -->
+<section class="slide">
+  <h2>Folders form a tree</h2>
+<pre>/                      <span class="cm">← the "root": the top of everything</span>
+└── lisc
+    └── home
+        └── user
+            └── yourname          <span class="cm">← your home folder, also called ~</span>
+                └── bioinfo-basics-workshop
+                    ├── data
+                    └── 01-linux-basics</pre>
+  <p>A <b>folder</b> (also called a <b>directory</b>) holds files and other folders.</p>
+  <p><code>pwd</code> ("print working directory") shows which folder you are in now.</p>
+</section>
+
+<!-- 6. Paths -->
+<section class="slide">
+  <h2>Paths: how to name a place</h2>
+  <p>A <b>path</b> is the address of a file or folder.</p>
+  <table>
+    <tr><th>Absolute path</th><td>starts at the root <code>/</code><br><code>/lisc/home/user/yourname/bioinfo-basics-workshop/data</code></td></tr>
+    <tr><th>Relative path</th><td>starts from where you are now<br><code>data</code></td></tr>
+  </table>
+  <table>
+    <tr><td><code>~</code></td><td>your home folder</td></tr>
+    <tr><td><code>.</code></td><td>this folder</td></tr>
+    <tr><td><code>..</code></td><td>the folder one level up</td></tr>
+  </table>
+  <pre>cd data      <span class="cm"># go into data</span>
+cd ..        <span class="cm"># go back up one level</span>
+cd ~         <span class="cm"># go home</span></pre>
+</section>
+
+<!-- 7. Create, move, delete -->
+<section class="slide">
+  <h2>Create, copy, move, delete</h2>
+  <table>
+    <tr><td><code>mkdir practice</code></td><td>make a new folder</td></tr>
+    <tr><td><code>touch empty.txt</code></td><td>make a new, empty file</td></tr>
+    <tr><td><code>cp a.txt b.txt</code></td><td>copy a file</td></tr>
+    <tr><td><code>mv a.txt c.txt</code></td><td>move or rename a file</td></tr>
+    <tr><td><code>rm c.txt</code></td><td>remove (delete) a file</td></tr>
+  </table>
+  <div class="warn">rm deletes for ever. There is no recycle bin. Check the command twice before you press Enter.</div>
+</section>
+
+<!-- 8. Looking at files -->
+<section class="slide">
+  <h2>Looking inside files</h2>
+  <div class="cols">
+    <div>
+      <table>
+        <tr><td><code>cat</code></td><td>print the whole file</td></tr>
+        <tr><td><code>less</code></td><td>read page by page (press <b>q</b> to quit)</td></tr>
+        <tr><td><code>head</code></td><td>first 10 lines</td></tr>
+        <tr><td><code>tail</code></td><td>last 10 lines</td></tr>
+        <tr><td><code>wc -l</code></td><td>count the lines</td></tr>
+      </table>
+    </div>
+    <div>
+<pre>head -n 3 data/samples.csv
+<span class="out">sample_id,species,location,date,collector
+S01,Quercus robur,Wienerwald,2025-04-03,Anna
+S02,Fagus sylvatica,Lainzer Tiergarten,...</span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Searching -->
+<section class="slide">
+  <h2>Searching: grep and *</h2>
+  <p><code>grep</code> prints every line that contains a word.</p>
+<pre>grep "Wienerwald" data/samples.csv
+<span class="out">S01,Quercus robur,Wienerwald,2025-04-03,Anna
+S05,Fagus sylvatica,Wienerwald,2025-04-17,Ben
+...</span>
+grep -c ">" data/sequences.fasta     <span class="cm"># -c counts the lines</span>
+<span class="out">15</span></pre>
+  <p>The <b>wildcard</b> <code>*</code> means "any characters".</p>
+<pre>ls data/*.csv
+<span class="out">data/samples.csv</span></pre>
+</section>
+
+<!-- 10. Pipes and redirection -->
+<section class="slide">
+  <h2>Pipes and redirection</h2>
+  <p>A <b>pipe</b> <code>|</code> sends the output of one command into the next command.</p>
+  <div class="flow">
+    <div class="node mono">grep "&gt;" data/sequences.fasta</div>
+    <div class="arrow">|</div>
+    <div class="node mono">wc -l</div>
+    <div class="arrow">→</div>
+    <div class="node mono">15</div>
+  </div>
+  <p><b>Redirection</b> saves the output in a file instead of showing it.</p>
+  <table>
+    <tr><td><code>&gt; file.txt</code></td><td>write to the file (replaces what was there)</td></tr>
+    <tr><td><code>&gt;&gt; file.txt</code></td><td>add to the end of the file</td></tr>
+  </table>
+</section>
+
+<!-- 11. nano and help -->
+<section class="slide">
+  <h2>Editing and getting help</h2>
+  <div class="cols">
+    <div>
+      <p><b>nano</b> is a simple text editor in the terminal.</p>
+<pre>nano my_notes.txt</pre>
+      <ul>
+        <li><b>Ctrl+O</b>, then Enter: save</li>
+        <li><b>Ctrl+X</b>: exit</li>
+      </ul>
+    </div>
+    <div>
+      <p>Help and shortcuts:</p>
+      <ul>
+        <li><code>ls --help</code>: short help</li>
+        <li><code>man ls</code>: the manual (<b>q</b> to quit)</li>
+        <li><b>Tab</b>: completes names for you</li>
+        <li><b>Up arrow</b>: your last commands</li>
+        <li><b>Ctrl+C</b>: stop a running command</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 12. A tiny script -->
+<section class="slide">
+  <h2>A tiny Bash script</h2>
+  <p>A <b>script</b> is a text file full of commands. Save it once, run it again tomorrow.</p>
+<pre><span class="cm">#!/bin/bash</span>
+<span class="cm"># Count the sequences in a FASTA file</span>
+file="data/sequences.fasta"
+echo "Counting sequences in $file"
+grep -c "&gt;" "$file"</pre>
+<pre>bash practice/count_sequences.sh
+<span class="out">Counting sequences in data/sequences.fasta
+15</span></pre>
+  <p class="small"><code>file</code> is a <b>variable</b>: a name that stores a value. <code>$file</code> uses that value.</p>
+</section>
+
+<!-- 13. Summary -->
+<section class="slide">
+  <h2>Summary</h2>
+  <table>
+    <tr><td>Where am I? What is here?</td><td><code>pwd</code> <code>ls</code> <code>cd</code></td></tr>
+    <tr><td>Make, copy, move, delete</td><td><code>mkdir</code> <code>touch</code> <code>cp</code> <code>mv</code> <code>rm</code></td></tr>
+    <tr><td>Look inside</td><td><code>cat</code> <code>less</code> <code>head</code> <code>tail</code> <code>wc -l</code></td></tr>
+    <tr><td>Search</td><td><code>grep</code> <code>*</code></td></tr>
+    <tr><td>Join and save</td><td><code>|</code> <code>&gt;</code> <code>&gt;&gt;</code></td></tr>
+    <tr><td>Edit, help, run</td><td><code>nano</code> <code>--help</code> <code>man</code> <code>bash script.sh</code></td></tr>
+  </table>
+  <p class="big accent">Now open the tutorial: 01-linux-basics/tutorial.md</p>
+</section>
+
+<div class="nav">
+  <button id="prev" type="button" aria-label="Previous slide">&#8249;</button>
+  <button id="next" type="button" aria-label="Next slide">&#8250;</button>
+</div>
+<div class="counter" id="counter"></div>
+
+<script>
+  (function () {
+    "use strict";
+    var slides = document.querySelectorAll(".slide");
+    var counter = document.getElementById("counter");
+    var current = 0;
+
+    function show(n) {
+      if (n < 0) { n = 0; }
+      if (n > slides.length - 1) { n = slides.length - 1; }
+      slides[current].classList.remove("active");
+      current = n;
+      slides[current].classList.add("active");
+      counter.textContent = (current + 1) + " / " + slides.length;
+      var wanted = "#" + (current + 1);
+      if (location.hash !== wanted) {
+        try { history.replaceState(null, "", wanted); } catch (err) { /* ignore, for example on some file:// pages */ }
+      }
+    }
+
+    function fromHash() {
+      var n = parseInt(location.hash.slice(1), 10);
+      return isNaN(n) ? 0 : n - 1;
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey) { return; }
+      if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
+        show(current + 1); e.preventDefault();
+      } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+        show(current - 1); e.preventDefault();
+      } else if (e.key === "Home") {
+        show(0); e.preventDefault();
+      } else if (e.key === "End") {
+        show(slides.length - 1); e.preventDefault();
+      }
+    });
+
+    document.getElementById("prev").addEventListener("click", function () { show(current - 1); });
+    document.getElementById("next").addEventListener("click", function () { show(current + 1); });
+    window.addEventListener("hashchange", function () { show(fromHash()); });
+
+    show(fromHash());
+  })();
+</script>
+</body>
+</html>
