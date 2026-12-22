@@ -439,7 +439,7 @@ grep -c ">" ../data/sequences.fasta
 ## Common problems
 
 **I cannot connect from home: "Connection refused" or "timed out"**
-LiSC only accepts connections from the networks of its member institutions, such as the University of Vienna. From outside, switch on the university VPN (UniVPN) first. Or open the [LiSC firewall page](https://lisc.univie.ac.at/firewall) and ask for temporary access (12 hours). See the [LiSC firewall help](https://wiki.lisc.univie.ac.at/access/gettingstarted/firewall).
+LiSC only accepts connections from the networks of its member institutions, such as the University of Vienna. From outside, switch on the university VPN ([UniVPN](https://zid.univie.ac.at/en/vpn/)) first. Or ask LiSC for temporary access (12 hours), as described on the [LiSC firewall help page](https://wiki.lisc.univie.ac.at/access/gettingstarted/firewall).
 
 **`module: command not found` or `sbatch: command not found`**
 You are probably not on LiSC (for example, you are in a Codespace or a terminal on your laptop). Check with `hostname`.

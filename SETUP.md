@@ -35,9 +35,7 @@ LiSC is the Life Science Compute Cluster of the University of Vienna. LiSC accou
 LiSC only accepts connections from certain networks.
 
 - **On the network of the University of Vienna** (or another LiSC member institution): you can connect straight away. [TODO: check: does eduroam count?]
-- **From home or elsewhere:** switch on the university **VPN** (UniVPN) first. A VPN ("virtual private network") makes your laptop look as if it is inside the university network. Or open the [LiSC firewall page](https://lisc.univie.ac.at/firewall) and ask for temporary access. It lasts 12 hours.
-
-More details: [LiSC firewall help](https://wiki.lisc.univie.ac.at/access/gettingstarted/firewall).
+- **From home or elsewhere:** switch on the university **VPN** first ([UniVPN](https://zid.univie.ac.at/en/vpn/)). A VPN ("virtual private network") makes your laptop look as if it is inside the university network. Or ask LiSC for temporary access, as described on the [LiSC firewall help page](https://wiki.lisc.univie.ac.at/access/gettingstarted/firewall). Temporary access lasts 12 hours. [TODO: check: the address of the page where you request temporary access]
 
 ### A3. Install VS Code and Remote-SSH
 
