@@ -1,6 +1,6 @@
 # Part 2 tutorial: LiSC and SLURM
 
-Time: about 40 minutes. You need the workshop files from Part 1 in `~/bioinfo-basics-workshop`.
+Time: about 45 minutes. You need the workshop files from Part 1 in `~/bioinfo-basics-workshop`.
 
 **How to use this tutorial**
 
@@ -15,7 +15,7 @@ Time: about 40 minutes. You need the workshop files from Part 1 in `~/bioinfo-ba
 
 - [Step 1: Where am I?](#step-1-where-am-i)
 - [Step 2: Connecting to LiSC](#step-2-connecting-to-lisc)
-- [Step 3: Home and scratch](#step-3-home-and-scratch)
+- [Step 3: Home, work and scratch](#step-3-home-work-and-scratch)
 - [Step 4: Software modules](#step-4-software-modules)
 - [Step 5: Read a job script](#step-5-read-a-job-script)
 - [Step 6: Submit the job](#step-6-submit-the-job)
@@ -56,6 +56,7 @@ On your **own laptop** (not on LiSC), open a terminal:
 
 - **Windows:** open **PowerShell** from the Start menu.
 - **macOS:** open **Terminal** (in Applications > Utilities).
+- **Linux:** open **Terminal** from your applications menu.
 
 Then type:
 
@@ -69,20 +70,24 @@ ssh yourname@login01.lisc.univie.ac.at
 
 If the connection does not work from home, read [Common problems](#common-problems): you may need the university VPN or the LiSC firewall page.
 
-**VS Code Remote-SSH** uses the same address. VS Code then shows and edits the files on LiSC as if they were on your laptop. The set-up is in [SETUP.md](../SETUP.md#option-a-lisc-with-vs-code).
+**VS Code Remote-SSH** uses the same address. VS Code then shows and edits the files on LiSC as if they were on your laptop. The set-up is in [SETUP.md](../SETUP.md#a5-connect-vs-code-to-lisc).
 
-## Step 3: Home and scratch
+## Step 3: Home, work and scratch
 
-LiSC has different places, called **storage areas**, for different kinds of files. The two most important ones are home and scratch.
+LiSC has different places, called **storage areas**, for different kinds of files. Every user has space in three of them: home, work and scratch.
 
-| | Home | Scratch |
-|---|---|---|
-| Path | `/lisc/home/user/yourname` (also `~`) | `/lisc/data/scratch/yourgroup` |
-| Space | 100 GB (and at most 100,000 files) | 4 TB (and at most 1,000,000 files) |
-| Backup | **Yes**, every day | **No backup** |
-| Use it for | scripts, notes, small files | big temporary data, job outputs, things you can make again |
+| | Home | Work | Scratch |
+|---|---|---|---|
+| Path | `/lisc/home/user/yourname` (also `~`) | `/lisc/data/work/yourgroup` | `/lisc/data/scratch/yourgroup` |
+| Space | 100 GB (and at most 100,000 files) | 1 TB (and at most 200,000 files) | 4 TB (and at most 1,000,000 files) |
+| Backup | **Yes**, every day | **Yes**, every day | **No backup** |
+| Use it for | scripts, notes, small files | the data you work with now and want to keep | big temporary data, job outputs, things you can make again |
 
-Source: the [LiSC storage policy](https://wiki.lisc.univie.ac.at/storage/reference/storage_policy). Your group may use a different folder inside scratch [TODO: check: is there a rule for personal folders inside the group folder?]. Data you must keep for a long time belongs in your group's **work** or **archive** storage. Ask your group about it.
+- Replace `yourgroup` with the name of your research group. For example, the botany group uses `/lisc/data/work/botany` and `/lisc/data/scratch/botany`.
+- The sizes are the normal amounts for each user. You can ask the LiSC helpdesk for more space in work and scratch, but not in home.
+- Data that you do not use any more can go to the **archive** storage. Ask your group about it.
+
+Source: the [LiSC storage policy](https://wiki.lisc.univie.ac.at/storage/reference/storage_policy).
 
 `$HOME` is a **variable** that Bash fills in for you. It holds the path to your home folder:
 
@@ -107,7 +112,7 @@ du -sh ~/bioinfo-basics-workshop
 Your number may be a little different. The workshop files are tiny, so we keep them in home today.
 
 > [!TIP]
-> **Checkpoint:** you can explain to your neighbour which storage area has a backup, and which one is bigger.
+> **Checkpoint:** you can explain to your neighbour which storage area has **no** backup, and where you would keep the data of your current project.
 
 ## Step 4: Software modules
 
@@ -180,6 +185,7 @@ cat example_job.sh
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=100M
 #SBATCH --output=count_sequences_%j.out
+#SBATCH --error=count_sequences_%j.err
 
 # This job counts the sequences in the example FASTA file.
 # Submit it from the 02-lisc-slurm folder with:
@@ -204,6 +210,7 @@ What each part means:
 | `#SBATCH --cpus-per-task=1` | The number of **CPUs** (processor cores) you need. One is enough here. |
 | `#SBATCH --mem=100M` | The **memory** (RAM) you need: 100 megabytes. |
 | `#SBATCH --output=count_sequences_%j.out` | The **log file**. Everything the job prints goes here. `%j` becomes the job ID. |
+| `#SBATCH --error=count_sequences_%j.err` | The **error file**. Error messages go here, in a separate file. If nothing goes wrong, it stays empty. Without this line, error messages go into the log file too. |
 | `echo`, `hostname`, `grep` | The real work: the same commands you learned in Part 1. |
 
 For Bash, lines that start with `#` are only comments. **SLURM**, however, reads the `#SBATCH` lines. They must all come **before** the first real command, or SLURM ignores them.
@@ -262,17 +269,17 @@ This job is very short. If the list is empty, the job has already finished. That
 
 ## Step 8: Read the output log
 
-When the job is finished, a log file appears in the folder:
+When the job is finished, two new files appear in the folder: the log file (`.out`) and the error file (`.err`).
 
 ```bash
 ls
 ```
 
 ```text
-count_sequences_1234567.out  example_job.sh  quiz.md  sleep_job.sh  slides.html  slides.pdf  tutorial.md
+count_sequences_1234567.err  count_sequences_1234567.out  example_job.sh  quiz.md  sleep_job.sh  slides.html  slides.pdf  tutorial.md
 ```
 
-Read it. Type `cat count` and press **Tab**: Bash completes the name for you.
+Read the log file. Type `cat count` and press **Tab**: Bash completes the name up to the dot, because two files fit. Then type `out` and press **Enter**.
 
 ```bash
 cat count_sequences_1234567.out
@@ -290,8 +297,16 @@ Job finished.
 - The first line starting with `##LiSC job info` is added by LiSC, not by your script. You can ignore it for now.
 - The next lines show the name of the **compute node** that ran your job. Yours is probably a different node. It is **not** `login01`: the work happened somewhere else.
 
+Now read the error file:
+
+```bash
+cat count_sequences_1234567.err
+```
+
+It prints nothing, because the file is empty: there were no errors. If a job fails, **look in the `.err` file first**. It tells you what went wrong, for example `No such file or directory` or `command not found`.
+
 > [!TIP]
-> **Checkpoint:** your log file says `15` and `Job finished.` You have run your first job on a cluster!
+> **Checkpoint:** your log file says `15` and `Job finished.`, and your error file is empty. You have run your first job on a cluster!
 
 ## Step 9: What happened to my job?
 
@@ -305,7 +320,7 @@ sacct -j 1234567
 JobID           JobName  Partition    Account  AllocCPUS      State ExitCode
 ------------ ---------- ---------- ---------- ---------- ---------- --------
 1234567      count_seq+ zen4_0768+  yourgroup          1  COMPLETED      0:0
-1234567.bat+      batch              yourgroup          1  COMPLETED      0:0
+1234567.bat+      batch             yourgroup          1  COMPLETED      0:0
 ```
 
 - **State** `COMPLETED` means the job finished without an error.
@@ -313,6 +328,18 @@ JobID           JobName  Partition    Account  AllocCPUS      State ExitCode
 - A **partition** is a group of compute nodes. On LiSC, SLURM chooses it for you.
 - **Account** is the name of your research group on LiSC.
 - The `+` at the end of a name means the name was cut short to fit the table.
+
+**Why are there two lines for one job?** SLURM keeps one line for the whole job (`1234567`) and one line for each **job step**: a part of the job that ran on the compute node. `1234567.batch` (cut short to `1234567.bat+`) is the step that ran your script. For a simple job like ours, the first line is enough. `-X` shows only that line:
+
+```bash
+sacct -j 1234567 -X
+```
+
+```text
+JobID           JobName  Partition    Account  AllocCPUS      State ExitCode
+------------ ---------- ---------- ---------- ---------- ---------- --------
+1234567      count_seq+ zen4_0768+  yourgroup          1  COMPLETED      0:0
+```
 
 ## Step 10: Cancel a job
 
@@ -347,7 +374,33 @@ squeue -u $USER
 sacct -j 1234568
 ```
 
-The job is gone from `squeue`, and `sacct` shows the state `CANCELLED`.
+The job is gone from `squeue`. `sacct` shows something like this:
+
+```text
+JobID           JobName  Partition    Account  AllocCPUS      State ExitCode
+------------ ---------- ---------- ---------- ---------- ---------- --------
+1234568      sleep_test xeon_1024+  yourgroup          1 CANCELLED+      0:0
+1234568.bat+      batch             yourgroup          1  CANCELLED     0:15
+```
+
+What it means:
+
+- Again there are two lines: the whole job (`1234568`) and the step that ran your script (`1234568.batch`), as in Step 9. Both are `CANCELLED`.
+- `CANCELLED+` is cut short. The full text is `CANCELLED by yourname`: it tells you who cancelled the job.
+- **ExitCode** has two numbers. The second number is the **signal** that stopped the program. A signal is a short message that tells a running program to stop. In the second line, `0:15` means the script was stopped by signal 15, the "please stop now" signal that `scancel` sends. `0:0` means that no signal is recorded on that line.
+- The partition may differ from Step 9. SLURM chooses a free partition for each job.
+
+To see the full, uncut text, ask `sacct` for wider columns with `--format` (the number after `%` is the width of the column):
+
+```bash
+sacct -j 1234568 -X --format=JobID,JobName,State%30,ExitCode
+```
+
+```text
+JobID           JobName                          State ExitCode
+------------ ---------- ------------------------------ --------
+1234568      sleep_test          CANCELLED by yourname      0:0
+```
 
 > [!TIP]
 > **Checkpoint:** `sacct` shows your sleep job as `CANCELLED`.
@@ -356,7 +409,7 @@ You can only cancel your own jobs. Be careful with `scancel -u $USER`: it cancel
 
 ## Step 11: VS Code, your window into LiSC
 
-**VS Code** (Visual Studio Code) is a free **code editor**: a program for writing scripts and other text files. With the **Remote-SSH** extension (an add-on), the VS Code window runs on your laptop, but the files, the terminal and every command are on LiSC. You set this up in [SETUP.md](../SETUP.md#option-a-lisc-with-vs-code).
+**VS Code** (Visual Studio Code) is a free **code editor**: a program for writing scripts and other text files. With the **Remote-SSH** extension (an add-on), the VS Code window runs on your laptop, but the files, the terminal and every command are on LiSC. You set this up in [SETUP.md](../SETUP.md#a5-connect-vs-code-to-lisc).
 
 Why use it instead of only a terminal?
 
@@ -463,12 +516,12 @@ git commit -m "Add the example job script"
 ```
 
 ```text
-[main (root-commit) 21a5e8a] Add the example job script
- 1 file changed, 18 insertions(+)
+[main (root-commit) 31dcd5a] Add the example job script
+ 1 file changed, 19 insertions(+)
  create mode 100644 example_job.sh
 ```
 
-`21a5e8a` is the short **ID** of the commit. Yours is different.
+`31dcd5a` is the short **ID** of the commit. Yours is different.
 
 Now change the script. Open it in the editor with `code example_job.sh` (or with `nano`), change `--mem=100M` to `--mem=200M`, and save. Git notices the change:
 
@@ -494,7 +547,7 @@ git diff
 
 ```text
 diff --git a/example_job.sh b/example_job.sh
-index 14c0793..7bf80ab 100644
+index 41c8546..21f795d 100644
 --- a/example_job.sh
 +++ b/example_job.sh
 @@ -2,7 +2,7 @@
@@ -504,8 +557,8 @@ index 14c0793..7bf80ab 100644
 -#SBATCH --mem=100M
 +#SBATCH --mem=200M
  #SBATCH --output=count_sequences_%j.out
+ #SBATCH --error=count_sequences_%j.err
  
- # This job counts the sequences in the example FASTA file.
 ```
 
 Save this version too, and look at the history with `git log --oneline` (newest first):
@@ -517,10 +570,10 @@ git log --oneline
 ```
 
 ```text
-[main 57b2e4e] Ask for 200 MB of memory
+[main 71422b0] Ask for 200 MB of memory
  1 file changed, 1 insertion(+), 1 deletion(-)
-57b2e4e Ask for 200 MB of memory
-21a5e8a Add the example job script
+71422b0 Ask for 200 MB of memory
+31dcd5a Add the example job script
 ```
 
 VS Code shows the same information with the mouse: the **Source Control** view in the bar on the left lists your changed files, and you can write a commit message there and click **Commit**. If VS Code does not show your new repository, open the `my_analysis` folder with **File > Open Folder...**. More in the [VS Code source control guide](https://code.visualstudio.com/docs/sourcecontrol/overview).
@@ -549,6 +602,8 @@ origin	https://github.com/amnghn/bioinfo-basics-workshop.git (fetch)
 origin	https://github.com/amnghn/bioinfo-basics-workshop.git (push)
 ```
 
+You cloned the workshop with an `https://` address, so Git shows that address. If you see an address that starts with `git@github.com:` instead, the folder was cloned with **SSH**, another way to connect to GitHub (see below). Both are fine.
+
 If the teacher changes the workshop files later, `git pull` downloads the new version:
 
 ```bash
@@ -563,8 +618,24 @@ If there are changes, Git lists the files it updated instead. `git log --oneline
 
 **Put your own repository on GitHub (after the workshop, optional).** You need a free GitHub account.
 
-1. On [github.com](https://github.com), click **New** to make a new repository. Call it `my_analysis`, choose **Private**, and do not add a README. Click **Create repository**.
-2. In your `my_analysis` folder on LiSC, connect it to GitHub and send your commits with `git push` (use your GitHub user name):
+To send commits to GitHub, GitHub must know that it is really you. It does **not** accept your GitHub password for this. There are two ways:
+
+- **HTTPS with a personal access token.** A **personal access token** (or **token**) is a long, secret code that you make on the GitHub website. You type it instead of a password. The address of your repository starts with `https://github.com/`. This is the easier way to start, and the steps below use it.
+- **SSH with an SSH key.** An **SSH key** is a pair of files: a private key that stays on LiSC, and a public key that you give to GitHub. The address starts with `git@github.com:`. After the set-up, you never type a token or password. See [GitHub: connecting with SSH](https://docs.github.com/en/authentication/connecting-to-github-with-ssh).
+
+A token and an SSH key are two different things. A token only works with `https://` addresses, and an SSH key only works with `git@github.com:` addresses.
+
+1. **Make an empty repository on GitHub.** On [github.com](https://github.com), click **New** to make a new repository. Call it `my_analysis`, choose **Private**, and do not add a README. Click **Create repository**.
+2. **Make a token.** On GitHub:
+   1. Click your profile picture (top right), then **Settings**.
+   2. In the menu on the left, click **Developer settings** (at the very bottom).
+   3. Click **Personal access tokens**, then **Fine-grained tokens**, then **Generate new token**.
+   4. **Token name:** something you will recognise, for example `LiSC my_analysis`.
+   5. **Expiration:** choose a date, for example in three months. After that date, the token stops working, and you make a new one.
+   6. **Repository access:** choose **Only select repositories**, and pick `my_analysis`. Give a token only the access it needs.
+   7. **Permissions:** under the repository permissions, find **Contents** and choose **Read and write**. Git needs this to push.
+   8. Click **Generate token**. **Copy the token now** and keep it somewhere safe, for example in a password manager: GitHub does not show it again.
+3. **Connect your folder and push.** In your `my_analysis` folder on LiSC, connect it to GitHub and send your commits with `git push` (use your GitHub user name):
 
    <!-- skip -->
 
@@ -573,11 +644,27 @@ If there are changes, Git lists the files it updated instead. `git log --oneline
    git push -u origin main
    ```
 
-3. When Git asks for a password, **do not** type your GitHub password: GitHub does not accept it here. Enter a **personal access token** instead: a long, secret code that you make on GitHub. See [GitHub: personal access tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens).
+4. **Sign in.** Git asks two questions:
+   - `Username for 'https://github.com':` type your GitHub user name.
+   - `Password for 'https://yourgithubname@github.com':` paste your **token** (not your password). Nothing appears on the screen while you paste. Press **Enter**.
+
+   When it works, Git shows a few lines, including `main -> main`. Reload the repository page on GitHub: your files are there.
+
+Git asks for the token every time you push. To make Git remember it for one hour, run this once:
+
+<!-- skip -->
+
+```bash
+git config --global credential.helper "cache --timeout=3600"
+```
+
+Git then keeps the token in the memory of LiSC for 3600 seconds (one hour), and forgets it after that. Do not use `credential.helper store`: it saves your token in a plain text file in your home folder.
 
 After that, the usual cycle is: edit, `git add`, `git commit`, and from time to time `git push`.
 
 > [!WARNING]
+> A token is like a password: never share it, and never put it in a script or a commit. If a token gets out, delete it on GitHub (**Settings > Developer settings > Personal access tokens**) and make a new one.
+>
 > Never put passwords, tokens, personal or patient data, or big data files on GitHub, not even in a private repository. GitHub blocks files larger than 100 MiB ([details](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)). Keep big data on LiSC, and put only your scripts and small results in Git.
 
 > [!TIP]
@@ -587,7 +674,7 @@ After that, the usual cycle is: edit, `git add`, `git commit`, and from time to 
 
 Do the exercises in your `practice` folder, so the workshop files stay unchanged. Click on "Solution" to check your answer.
 
-**Exercise 1. Use a module in a job.** Copy `example_job.sh` to `~/bioinfo-basics-workshop/practice/seqkit_job.sh`. Change the job name to `seqkit_stats` and the log file to `seqkit_stats_%j.out`. Replace the `grep` line with two lines: one that loads SeqKit, and one that runs `seqkit stats ../data/sequences.fasta`. Submit it from the `practice` folder and read the log.
+**Exercise 1. Use a module in a job.** Copy `example_job.sh` to `~/bioinfo-basics-workshop/practice/seqkit_job.sh`. Change the job name to `seqkit_stats`, the log file to `seqkit_stats_%j.out` and the error file to `seqkit_stats_%j.err`. Replace the `grep` line with two lines: one that loads SeqKit, and one that runs `seqkit stats ../data/sequences.fasta`. Submit it from the `practice` folder and read the log.
 
 <details>
 <summary>Solution</summary>
@@ -607,6 +694,7 @@ The finished script:
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=100M
 #SBATCH --output=seqkit_stats_%j.out
+#SBATCH --error=seqkit_stats_%j.err
 
 echo "This job runs on:"
 hostname
@@ -649,7 +737,7 @@ echo "Number of oak samples:"
 grep -c "Quercus robur" ../data/samples.csv
 ```
 
-Change the job name and the log file name too, for example `count_oaks` and `count_oaks_%j.out`. Then submit it from the `practice` folder with `sbatch oak_job.sh`. The log says `6`.
+Change the job name and the names of the log and error files too, for example `count_oaks`, `count_oaks_%j.out` and `count_oaks_%j.err`. Then submit it from the `practice` folder with `sbatch oak_job.sh`. The log says `6`.
 
 </details>
 
@@ -714,7 +802,7 @@ LiSC only accepts connections from the networks of its member institutions, such
 **`module: command not found` or `sbatch: command not found`**
 You are probably not on LiSC (for example, you are in a Codespace or a terminal on your laptop). Check with `hostname`.
 
-**`seqkit: command not found` in my job log**
+**`seqkit: command not found` in my error file**
 The job script needs its own `module load SeqKit` line. A module that you loaded in your terminal is not always loaded inside the job. Putting the `module load` line in the script is the safe way.
 
 **My job stays `PENDING` for a long time**
@@ -723,7 +811,10 @@ The cluster is busy, or you asked for a lot of resources. For the workshop jobs 
 **I cannot find the log file**
 The log file is written in the folder where you typed `sbatch`. Run `pwd` and `ls`. If you submitted from another folder, look there.
 
-**The log says `No such file or directory`**
+**My job failed, but the log file does not say why**
+Look in the error file (`.err`). Error messages go there, not into the log file.
+
+**The error file says `No such file or directory`**
 The job runs in the folder where you typed `sbatch`. A relative path like `../data/sequences.fasta` only works from a folder next to `data`, such as `02-lisc-slurm` or `practice`. Submit from the right folder, or use the full path `~/bioinfo-basics-workshop/data/sequences.fasta`.
 
 **The job state is `TIMEOUT` or `OUT_OF_MEMORY`**
@@ -742,7 +833,7 @@ You forgot `git add`. Run `git add` with the file name first, then `git commit` 
 You skipped `git config user.name` and `git config user.email`. Run them now. Your next commits will use the right name.
 
 **`git push` asks for a password, and then fails**
-GitHub does not accept your account password for `git push`. Use a personal access token (see Step 13).
+GitHub does not accept your account password for `git push`. Paste a personal access token instead (see Step 13). If it still fails, check three things: the token has not expired, it can access this repository, and it has **Contents: Read and write**.
 
 ---
 

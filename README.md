@@ -2,19 +2,19 @@
 
 A 3-hour, hands-on workshop for people who know almost nothing about bioinformatics or the command line. You learn to use the Linux terminal, to run jobs on **LiSC** (the Life Science Compute Cluster of the University of Vienna), and to work safely with **Claude Code**, an AI assistant.
 
-No experience is needed. Bring a laptop (Windows or macOS) with VS Code installed.
+No experience is needed. Bring a laptop (Windows, macOS or Linux) with VS Code installed.
 
 **Before the workshop, please do the set-up:** [SETUP.md](SETUP.md)
 
 ## Schedule
 
-| Time | Part | What you do |
-|---|---|---|
-| 0:00 to 1:10 | [Part 1: Linux and Bash basics](01-linux-basics/) | Move around folders, look inside and search files, pipes, a tiny script |
-| 1:10 to 1:20 | Break | |
-| 1:20 to 2:10 | [Part 2: LiSC and SLURM](02-lisc-slurm/) | Login and compute nodes, storage, modules, your first cluster job, VS Code, Git and GitHub |
-| 2:10 to 2:20 | Break | |
-| 2:20 to 3:00 | [Part 3: Claude Code](03-claude-code/) | Plan mode, permission requests, good requests, an AI-written job that you check |
+| Part | What you do |
+|---|---|
+| [Part 1: Linux and Bash basics](01-linux-basics/) | Move around folders, look inside and search files, pipes, a tiny script |
+| Break | |
+| [Part 2: LiSC and SLURM](02-lisc-slurm/) | Login and compute nodes, storage, modules, your first cluster job, VS Code, Git and GitHub |
+| Break | |
+| [Part 3: Claude Code](03-claude-code/) | Plan mode, permission requests, good requests, an AI-written job that you check |
 
 Each part has three pieces: short **slides**, a step-by-step **tutorial** that you follow on your own, and a short **quiz**.
 
@@ -56,6 +56,8 @@ Then open [01-linux-basics/tutorial.md](01-linux-basics/tutorial.md) and follow 
 bioinfo-basics-workshop/
 ├── README.md            this page
 ├── SETUP.md             what to do before the workshop
+├── LICENSE              licence of the code (MIT)
+├── LICENSE-CONTENT.md   licence of the teaching materials (CC BY 4.0)
 ├── data/                small example files used in every part
 ├── 01-linux-basics/     Part 1: slides (HTML and PDF), tutorial, quiz
 ├── 02-lisc-slurm/       Part 2: slides (HTML and PDF), tutorial, quiz, job scripts
@@ -82,4 +84,7 @@ During the workshop, you put your own files in a folder called `practice/`. Git 
 
 Amin Ghane, University of Vienna.
 
-Licence: [TODO: check: choose a licence before making the repository public].
+## Licences
+
+- **Teaching materials** (slides, tutorials, quizzes, set-up guide and example data): CC BY 4.0, see [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
+- **Code** (the job scripts and the Codespaces settings): MIT licence, see [LICENSE](LICENSE).

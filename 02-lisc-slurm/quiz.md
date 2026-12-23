@@ -1,6 +1,6 @@
 # Part 2 quiz: LiSC and SLURM
 
-13 questions, about 11 minutes. Choose your answer first, then click on "Answer" to check it.
+15 questions, about 12 minutes. Choose your answer first, then click on "Answer" to check it.
 
 ---
 
@@ -46,7 +46,7 @@
 <details>
 <summary>Answer</summary>
 
-**B.** Scratch is large (4 TB) and meant for temporary data. Home has only 100 GB. Remember: scratch has **no backup**, so keep your scripts and important results somewhere else.
+**B.** Scratch is large (4 TB) and meant for temporary data. Home has only 100 GB. Remember: scratch has **no backup**. Keep your scripts in home, and the data of your current project in **work** (`/lisc/data/work/yourgroup`), which has a daily backup.
 
 </details>
 
@@ -130,7 +130,7 @@ A job called `blast_test` that may run for at most 1 hour and 30 minutes, with 4
 <details>
 <summary>Answer</summary>
 
-**B.** A job does not print to your screen. Everything goes into the log file, for example `count_sequences_1234567.out`. Error messages are there too.
+**B.** A job does not print to your screen. Everything goes into the log file, for example `count_sequences_1234567.out`. If the script also has an `#SBATCH --error` line, error messages go into a separate error file, for example `count_sequences_1234567.err`.
 
 </details>
 
@@ -211,6 +211,38 @@ A job called `blast_test` that may run for at most 1 hour and 30 minutes, with 4
 <summary>Answer</summary>
 
 **A.** Scripts and small text files are what Git and GitHub are made for. Never put passwords (B) or personal data (D) on GitHub, not even in a private repository. Big data (C) stays on LiSC: GitHub blocks files larger than 100 MiB.
+
+</details>
+
+---
+
+**14. Your job script has `#SBATCH --error=count_sequences_%j.err`. The job failed. Where do you look first?**
+
+- A) In `count_sequences_1234567.err`, because error messages go there
+- B) In the README file of the workshop
+- C) In `squeue`, because it lists the error messages
+- D) Nowhere: SLURM does not keep error messages
+
+<details>
+<summary>Answer</summary>
+
+**A.** The `--error` line sends error messages to their own file. If a job fails, read the `.err` file first, then the `.out` file. `squeue` (C) only shows jobs that are waiting or running.
+
+</details>
+
+---
+
+**15. You want to push your commits to GitHub over HTTPS. Git asks for a password. What do you type?**
+
+- A) Your LiSC password
+- B) Your GitHub password
+- C) A personal access token that you made on GitHub
+- D) Nothing, just press Enter
+
+<details>
+<summary>Answer</summary>
+
+**C.** GitHub does not accept account passwords for `git push`. Make a personal access token on GitHub (**Settings > Developer settings > Personal access tokens**) and paste it when Git asks for the password. Your LiSC password (A) is only for LiSC.
 
 </details>
 

@@ -182,6 +182,7 @@ It should:
 - count how many samples of each species are in data/samples.csv
 - ask for 1 CPU, 100 MB of memory and at most 2 minutes
 - write its log to a file called count_species_%j.out
+- write its error messages to a file called count_species_%j.err
 I will submit it myself from the bioinfo-basics-workshop folder.
 Show me your plan first. Do not submit the job.
 ```
@@ -190,7 +191,7 @@ Look at what makes this a good request:
 
 - It names the **file** to create and the **input files**.
 - It says exactly **what to count**.
-- It gives the **resources** and the **log file name**.
+- It gives the **resources** and the names of the **log and error files**.
 - It gives **context**: where you will submit it from.
 - It sets **limits**: plan first, do not submit.
 
@@ -213,6 +214,7 @@ Your script will look a little different, but it should be something like this:
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=100M
 #SBATCH --output=count_species_%j.out
+#SBATCH --error=count_species_%j.err
 
 echo "Number of sequences:"
 grep -c ">" data/sequences.fasta
@@ -226,10 +228,10 @@ Go through this checklist:
 - [ ] The first line is `#!/bin/bash`.
 - [ ] All `#SBATCH` lines come before the first command.
 - [ ] It asks for 1 CPU, 100 MB (`100M`) and at most 2 minutes (`00:02:00`).
-- [ ] The log file is `count_species_%j.out`.
+- [ ] The log file is `count_species_%j.out`, and the error file is `count_species_%j.err`.
 - [ ] The paths start with `data/`, which works because you submit from the `bioinfo-basics-workshop` folder.
 - [ ] There is no `rm`, no `sbatch`, and nothing that downloads or installs software.
-- [ ] You understand every line. If not, ask Claude: `Explain line 9 of practice/count_species_job.sh in simple words.`
+- [ ] You understand every line. If not, ask Claude: `Explain line 10 of practice/count_species_job.sh in simple words.`
 
 If something is wrong, tell Claude what is wrong and ask it to fix it. Then check again.
 
@@ -254,6 +256,7 @@ cat count_species_1234570.out
 ```
 
 ```text
+##LiSC job info: the temporary directory of your job is also available read-only ...
 Number of sequences:
 15
 Samples per species:

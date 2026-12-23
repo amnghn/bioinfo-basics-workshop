@@ -4,8 +4,9 @@ practice/
 # Your own CLAUDE.md from Part 3 (copied from 03-claude-code/example_CLAUDE.md)
 CLAUDE.md
 
-# SLURM output logs
+# SLURM output logs and error files
 *.out
+*.err
 
 # Temporary test folders used to check the materials
 _test*/

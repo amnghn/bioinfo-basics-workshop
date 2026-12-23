@@ -200,13 +200,13 @@
 <section class="slide">
   <h2>Where to keep your files</h2>
   <table>
-    <tr><th></th><th>Home</th><th>Scratch</th></tr>
-    <tr><td>Path</td><td><code>/lisc/home/user/yourname</code><br>(also <code>~</code>)</td><td><code>/lisc/data/scratch/yourgroup</code></td></tr>
-    <tr><td>Space</td><td>100 GB</td><td>4 TB</td></tr>
-    <tr><td>Backup</td><td class="accent">yes, every day</td><td style="color:#b71c1c;font-weight:700">no backup</td></tr>
-    <tr><td>Use for</td><td>scripts, notes, small files</td><td>big data that you can make again, job outputs</td></tr>
+    <tr><th></th><th>Home</th><th>Work</th><th>Scratch</th></tr>
+    <tr><td>Path</td><td><code>/lisc/home/user/yourname</code><br>(also <code>~</code>)</td><td><code>/lisc/data/work/yourgroup</code></td><td><code>/lisc/data/scratch/yourgroup</code></td></tr>
+    <tr><td>Space</td><td>100 GB</td><td>1 TB</td><td>4 TB</td></tr>
+    <tr><td>Backup</td><td class="accent">yes, every day</td><td class="accent">yes, every day</td><td style="color:#b71c1c;font-weight:700">no backup</td></tr>
+    <tr><td>Use for</td><td>scripts, notes, small files</td><td>data of your current project</td><td>big data that you can make again, job outputs</td></tr>
   </table>
-  <p class="small">Data you must keep for a long time belongs in your group's work or archive storage. Ask your group.</p>
+  <p class="small">Example: botany uses <code>/lisc/data/work/botany</code>. Data you do not use any more can go to archive storage. Ask your group.</p>
 </section>
 
 <!-- 7. Modules -->
@@ -236,12 +236,13 @@ seqkit version
 <!-- 9. A job script line by line -->
 <section class="slide">
   <h2>A job script, line by line</h2>
-<pre><span class="cm">#!/bin/bash</span>                               <span class="cm">← it is a Bash script</span>
+<pre><span class="cm">#!/bin/bash</span>                              <span class="cm">← it is a Bash script</span>
 #SBATCH --job-name=count_sequences       <span class="cm">← a name you choose</span>
 #SBATCH --time=00:02:00                  <span class="cm">← at most 2 minutes</span>
 #SBATCH --cpus-per-task=1                <span class="cm">← 1 CPU</span>
 #SBATCH --mem=100M                       <span class="cm">← 100 MB of memory</span>
 #SBATCH --output=count_sequences_%j.out  <span class="cm">← log file (%j = job ID)</span>
+#SBATCH --error=count_sequences_%j.err   <span class="cm">← error messages</span>
 
 echo "Number of sequences:"              <span class="cm">← the real work</span>
 grep -c "&gt;" ../data/sequences.fasta</pre>
@@ -283,17 +284,17 @@ grep -c "&gt;" ../data/sequences.fasta</pre>
 <!-- 12. Reading the log -->
 <section class="slide">
   <h2>Read the output log</h2>
-  <p>Everything your job prints goes into the log file, not to your screen.</p>
 <pre>ls
-<span class="out">count_sequences_1234567.out  example_job.sh  ...</span>
+<span class="out">count_sequences_1234567.err  count_sequences_1234567.out  ...</span>
 cat count_sequences_1234567.out
 <span class="out">##LiSC job info: ...    <span class="cm">← added by LiSC</span>
 This job runs on:
 node-g06.lisc
 Number of sequences:
 15
-Job finished.</span></pre>
-  <p>Always read the log. Error messages are there too.</p>
+Job finished.</span>
+cat count_sequences_1234567.err   <span class="cm"># empty: no errors</span></pre>
+  <p>Your job prints into these files, not to your screen. Job failed? Read the <code>.err</code> file first.</p>
 </section>
 
 <!-- 13. VS Code -->
@@ -353,13 +354,13 @@ job_v2_final_REALLY.sh</pre>
 <!-- 16. GitHub -->
 <section class="slide">
   <h2>GitHub: your repository online</h2>
-  <p><b>GitHub</b> is a website that stores Git repositories. Git is the tool, GitHub is a place to keep and share the results.</p>
+  <p><b>GitHub</b> is a website that stores Git repositories: a backup outside LiSC, and easy sharing and working together.</p>
   <table>
     <tr><td><code>git clone</code></td><td>download a repository (you did this in Part 1)</td></tr>
     <tr><td><code>git pull</code></td><td>get the newest version of it</td></tr>
     <tr><td><code>git push</code></td><td>send your commits to GitHub</td></tr>
   </table>
-  <p>Why: a backup outside LiSC, easy sharing and working together.</p>
+  <p class="small">To push, GitHub needs proof that it is you: a <b>personal access token</b> (with <code>https://</code>) or an <b>SSH key</b> (with <code>git@github.com:</code>). Your GitHub password does not work.</p>
   <div class="warn">Never put passwords, personal data or big data files on GitHub.</div>
 </section>
 
@@ -368,11 +369,11 @@ job_v2_final_REALLY.sh</pre>
   <h2>Summary</h2>
   <ul>
     <li>Login node: light work only. Heavy work: send a job.</li>
-    <li>Home is backed up. Scratch is big, but has no backup.</li>
+    <li>Home and work are backed up. Scratch is big, but has no backup.</li>
     <li><code>module load</code> switches software on.</li>
     <li>A job script = <code>#!/bin/bash</code> + <code>#SBATCH</code> lines + your commands.</li>
     <li><code>sbatch</code>, <code>squeue -u $USER</code>, <code>scancel</code>, <code>sacct</code></li>
-    <li>Read the <code>.out</code> log file.</li>
+    <li>Read the <code>.out</code> log file and the <code>.err</code> error file.</li>
     <li>VS Code edits LiSC files. Git saves versions. GitHub stores them.</li>
   </ul>
   <p class="big accent" style="margin-bottom:0">Now open the tutorial: 02-lisc-slurm/tutorial.md</p>

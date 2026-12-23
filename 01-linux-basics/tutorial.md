@@ -33,7 +33,8 @@ Time: about 45 minutes. Work at your own speed. If you get stuck, ask a helper o
 
 A **terminal** is a window where you type commands. The **shell** is the program inside it that reads your commands and runs them. Today the shell is **Bash**.
 
-- **On LiSC with VS Code:** connect to LiSC first (see [SETUP.md](../SETUP.md#option-a-lisc-with-vs-code)). The bottom left corner of VS Code shows `SSH: lisc`. Then open the menu **Terminal > New Terminal**.
+- **On LiSC with VS Code:** connect to LiSC first (see [SETUP.md](../SETUP.md#a5-connect-vs-code-to-lisc)). The bottom left corner of VS Code shows `SSH: lisc`. Then open the menu **Terminal > New Terminal**.
+- **On LiSC with a plain terminal:** open PowerShell (Windows) or Terminal (macOS, Linux) on your laptop and type `ssh yourname@login01.lisc.univie.ac.at` (see [SETUP.md](../SETUP.md#a3-connect-with-a-terminal)).
 - **In Codespaces:** a terminal is already open at the bottom of the screen. If not, use the menu (three lines, top left) **Terminal > New Terminal**.
 
 You see a **prompt**. It ends with `$` and means "I am ready for a command". On LiSC it looks something like this:

@@ -4,6 +4,7 @@
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=100M
 #SBATCH --output=count_sequences_%j.out
+#SBATCH --error=count_sequences_%j.err
 
 # This job counts the sequences in the example FASTA file.
 # Submit it from the 02-lisc-slurm folder with:
