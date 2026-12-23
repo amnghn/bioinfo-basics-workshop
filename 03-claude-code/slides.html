@@ -32,7 +32,8 @@
     line-height: 1.5;
     overflow: auto;
   }
-  .slide.active { display: flex; flex-direction: column; justify-content: center; }
+  .slide.active { display: flex; flex-direction: column; justify-content: center; justify-content: safe center; }
+  .slide > * { flex-shrink: 0; }   /* boxes keep their full height; a full slide scrolls instead */
   h1 { font-size: 2.1em; line-height: 1.2; margin: 0 0 0.3em; color: var(--accent); }
   h2 { font-size: 1.5em; line-height: 1.25; margin: 0 0 0.7em; color: var(--accent); }
   p { margin: 0 0 0.7em; }
@@ -56,7 +57,7 @@
   pre .cm { color: var(--accent); }
   .box { border: 2px solid var(--accent); border-radius: 10px; padding: 0.5em 0.8em; background: var(--accent-light); }
   .warn { border: 3px solid var(--warn); background: var(--warn-light); color: var(--warn); border-radius: 10px; padding: 0.6em 0.9em; font-weight: 600; }
-  .flow { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4em; margin: 0.4em 0 0.9em; }
+  .flow { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4em; margin: 0.4em 0 0.9em; font-size: 0.9em; }
   .flow .node { border: 2px solid var(--accent); border-radius: 10px; padding: 0.45em 0.7em; background: var(--accent-light); text-align: center; min-width: 5em; }
   .flow .node b { display: block; color: var(--accent); }
   .flow .node span { font-size: 0.75em; color: var(--muted); }
@@ -65,7 +66,7 @@
   th, td { border-bottom: 1px solid var(--line); padding: 0.3em 0.8em 0.3em 0; text-align: left; vertical-align: top; }
   th { color: var(--accent); }
   .cols { display: flex; gap: 4vw; flex-wrap: wrap; }
-  .cols > div { flex: 1 1 18em; }
+  .cols > div { flex: 1 1 16em; }
   .parts { display: flex; gap: 0.6em; flex-wrap: wrap; align-items: flex-start; margin-bottom: 0.8em; }
   .parts .part { text-align: center; }
   .parts .part .mono { display: block; font-size: 1.4em; padding: 0.2em 0.5em; border: 2px solid var(--accent); border-radius: 8px; background: var(--accent-light); }
@@ -83,8 +84,26 @@
     background: #ffffff; color: var(--muted); border-radius: 6px; cursor: pointer;
   }
   .nav button:hover { border-color: var(--accent); color: var(--accent); }
+  /* Printing and PDF: one slide per 16:9 page (960 x 540 CSS pixels), laid out like the screen at that size */
+  @page { size: 254mm 142.875mm; margin: 0; }
   @media print {
-    .slide { display: block; position: relative; page-break-after: always; height: 100vh; }
+    html, body { height: auto; }
+    body { counter-reset: slide; }
+    .slide {
+      display: flex; flex-direction: column; justify-content: center; justify-content: safe center;
+      position: relative; width: 960px; height: 540px;
+      padding: 32px 77px 54px; font-size: 22px; overflow: hidden;
+      break-after: page; page-break-after: always;
+      counter-increment: slide;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .slide:last-of-type { break-after: auto; page-break-after: auto; }
+    .slide::after {
+      content: counter(slide);
+      position: absolute; right: 19px; bottom: 11px;
+      font-size: 16px; color: var(--muted);
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+    }
     .nav, .counter { display: none; }
   }
 </style>
@@ -152,14 +171,13 @@
   <h2>Read every request</h2>
   <div class="box mono" style="background:#ffffff">
     Claude wants to run:<br>
-    <b>rm -r ~/bioinfo-basics-workshop/data</b><br><br>
+    <b>rm -r ~/bioinfo-basics-workshop/data</b><br>
     Do you want to proceed?<br>
     1. Yes<br>
     2. Yes, and don't ask again for ...<br>
     3. No
   </div>
-  <p></p>
-  <ul>
+  <ul style="margin-top:0.7em">
     <li>Read the command <b>before</b> you click.</li>
     <li>Do not understand it? Choose <b>No</b> and ask what it does.</li>
     <li>This one would delete all the example data. Say <b>No</b>.</li>
@@ -263,13 +281,13 @@ change any files.</pre>
 <section class="slide">
   <h2>Summary</h2>
   <ul>
-    <li>Claude Code reads files, writes code and runs commands, with your permission.</li>
+    <li>Claude Code reads files, writes code and runs commands for you.</li>
     <li>Use <b>Plan</b> or <b>Manual</b> mode. Read every request before you approve it.</li>
     <li>Be specific, give context, ask for a plan first.</li>
     <li><code>CLAUDE.md</code> holds your house rules.</li>
     <li>Always check its work. Never share secrets or sensitive data.</li>
   </ul>
-  <p class="big accent">Now open the tutorial: 03-claude-code/tutorial.md</p>
+  <p class="big accent" style="margin-bottom:0">Now open the tutorial: 03-claude-code/tutorial.md</p>
 </section>
 
 <div class="nav">

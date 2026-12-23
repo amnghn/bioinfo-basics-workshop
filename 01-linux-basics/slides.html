@@ -32,7 +32,8 @@
     line-height: 1.5;
     overflow: auto;
   }
-  .slide.active { display: flex; flex-direction: column; justify-content: center; }
+  .slide.active { display: flex; flex-direction: column; justify-content: center; justify-content: safe center; }
+  .slide > * { flex-shrink: 0; }   /* boxes keep their full height; a full slide scrolls instead */
   h1 { font-size: 2.1em; line-height: 1.2; margin: 0 0 0.3em; color: var(--accent); }
   h2 { font-size: 1.5em; line-height: 1.25; margin: 0 0 0.7em; color: var(--accent); }
   p { margin: 0 0 0.7em; }
@@ -56,7 +57,7 @@
   pre .cm { color: var(--accent); }
   .box { border: 2px solid var(--accent); border-radius: 10px; padding: 0.5em 0.8em; background: var(--accent-light); }
   .warn { border: 3px solid var(--warn); background: var(--warn-light); color: var(--warn); border-radius: 10px; padding: 0.6em 0.9em; font-weight: 600; }
-  .flow { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4em; margin: 0.4em 0 0.9em; }
+  .flow { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4em; margin: 0.4em 0 0.9em; font-size: 0.9em; }
   .flow .node { border: 2px solid var(--accent); border-radius: 10px; padding: 0.45em 0.7em; background: var(--accent-light); text-align: center; min-width: 5em; }
   .flow .node b { display: block; color: var(--accent); }
   .flow .node span { font-size: 0.75em; color: var(--muted); }
@@ -65,7 +66,7 @@
   th, td { border-bottom: 1px solid var(--line); padding: 0.3em 0.8em 0.3em 0; text-align: left; vertical-align: top; }
   th { color: var(--accent); }
   .cols { display: flex; gap: 4vw; flex-wrap: wrap; }
-  .cols > div { flex: 1 1 18em; }
+  .cols > div { flex: 1 1 16em; }
   .parts { display: flex; gap: 0.6em; flex-wrap: wrap; align-items: flex-start; margin-bottom: 0.8em; }
   .parts .part { text-align: center; }
   .parts .part .mono { display: block; font-size: 1.4em; padding: 0.2em 0.5em; border: 2px solid var(--accent); border-radius: 8px; background: var(--accent-light); }
@@ -83,8 +84,26 @@
     background: #ffffff; color: var(--muted); border-radius: 6px; cursor: pointer;
   }
   .nav button:hover { border-color: var(--accent); color: var(--accent); }
+  /* Printing and PDF: one slide per 16:9 page (960 x 540 CSS pixels), laid out like the screen at that size */
+  @page { size: 254mm 142.875mm; margin: 0; }
   @media print {
-    .slide { display: block; position: relative; page-break-after: always; height: 100vh; }
+    html, body { height: auto; }
+    body { counter-reset: slide; }
+    .slide {
+      display: flex; flex-direction: column; justify-content: center; justify-content: safe center;
+      position: relative; width: 960px; height: 540px;
+      padding: 32px 77px 54px; font-size: 22px; overflow: hidden;
+      break-after: page; page-break-after: always;
+      counter-increment: slide;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .slide:last-of-type { break-after: auto; page-break-after: auto; }
+    .slide::after {
+      content: counter(slide);
+      position: absolute; right: 19px; bottom: 11px;
+      font-size: 16px; color: var(--muted);
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+    }
     .nav, .counter { display: none; }
   }
 </style>
@@ -179,14 +198,20 @@
     <tr><th>Absolute path</th><td>starts at the root <code>/</code><br><code>/lisc/home/user/yourname/bioinfo-basics-workshop/data</code></td></tr>
     <tr><th>Relative path</th><td>starts from where you are now<br><code>data</code></td></tr>
   </table>
-  <table>
-    <tr><td><code>~</code></td><td>your home folder</td></tr>
-    <tr><td><code>.</code></td><td>this folder</td></tr>
-    <tr><td><code>..</code></td><td>the folder one level up</td></tr>
-  </table>
-  <pre>cd data      <span class="cm"># go into data</span>
-cd ..        <span class="cm"># go back up one level</span>
-cd ~         <span class="cm"># go home</span></pre>
+  <div class="cols">
+    <div>
+      <table>
+        <tr><td><code>~</code></td><td>your home folder</td></tr>
+        <tr><td><code>.</code></td><td>this folder</td></tr>
+        <tr><td><code>..</code></td><td>the folder one level up</td></tr>
+      </table>
+    </div>
+    <div>
+<pre>cd data   <span class="cm"># go into data</span>
+cd ..     <span class="cm"># go back up</span>
+cd ~      <span class="cm"># go home</span></pre>
+    </div>
+  </div>
 </section>
 
 <!-- 7. Create, move, delete -->
@@ -205,8 +230,6 @@ cd ~         <span class="cm"># go home</span></pre>
 <!-- 8. Looking at files -->
 <section class="slide">
   <h2>Looking inside files</h2>
-  <div class="cols">
-    <div>
       <table>
         <tr><td><code>cat</code></td><td>print the whole file</td></tr>
         <tr><td><code>less</code></td><td>read page by page (press <b>q</b> to quit)</td></tr>
@@ -214,14 +237,10 @@ cd ~         <span class="cm"># go home</span></pre>
         <tr><td><code>tail</code></td><td>last 10 lines</td></tr>
         <tr><td><code>wc -l</code></td><td>count the lines</td></tr>
       </table>
-    </div>
-    <div>
 <pre>head -n 3 data/samples.csv
 <span class="out">sample_id,species,location,date,collector
 S01,Quercus robur,Wienerwald,2025-04-03,Anna
 S02,Fagus sylvatica,Lainzer Tiergarten,...</span></pre>
-    </div>
-  </div>
 </section>
 
 <!-- 9. Searching -->
@@ -285,7 +304,7 @@ grep -c ">" data/sequences.fasta     <span class="cm"># -c counts the lines</spa
 <!-- 12. A tiny script -->
 <section class="slide">
   <h2>A tiny Bash script</h2>
-  <p>A <b>script</b> is a text file full of commands. Save it once, run it again tomorrow.</p>
+  <p>A <b>script</b> is a text file full of commands. Run it again any time.</p>
 <pre><span class="cm">#!/bin/bash</span>
 <span class="cm"># Count the sequences in a FASTA file</span>
 file="data/sequences.fasta"

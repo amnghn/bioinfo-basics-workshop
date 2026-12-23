@@ -266,7 +266,7 @@ ls
 ```
 
 ```text
-count_sequences_1234567.out  example_job.sh  quiz.md  sleep_job.sh  slides.html  tutorial.md
+count_sequences_1234567.out  example_job.sh  quiz.md  sleep_job.sh  slides.html  slides.pdf  tutorial.md
 ```
 
 Read it. Type `cat count` and press **Tab**: Bash completes the name for you.

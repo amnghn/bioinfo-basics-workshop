@@ -22,13 +22,16 @@ Each part has three pieces: short **slides**, a step-by-step **tutorial** that y
 
 | Part | Slides | Tutorial | Quiz | Extra |
 |---|---|---|---|---|
-| 1 | [slides.html](01-linux-basics/slides.html) | [tutorial.md](01-linux-basics/tutorial.md) | [quiz.md](01-linux-basics/quiz.md) | |
-| 2 | [slides.html](02-lisc-slurm/slides.html) | [tutorial.md](02-lisc-slurm/tutorial.md) | [quiz.md](02-lisc-slurm/quiz.md) | [example_job.sh](02-lisc-slurm/example_job.sh), [sleep_job.sh](02-lisc-slurm/sleep_job.sh) |
-| 3 | [slides.html](03-claude-code/slides.html) | [tutorial.md](03-claude-code/tutorial.md) | [quiz.md](03-claude-code/quiz.md) | [example_CLAUDE.md](03-claude-code/example_CLAUDE.md) |
+| 1 | [slides.html](01-linux-basics/slides.html), [slides.pdf](01-linux-basics/slides.pdf) | [tutorial.md](01-linux-basics/tutorial.md) | [quiz.md](01-linux-basics/quiz.md) | |
+| 2 | [slides.html](02-lisc-slurm/slides.html), [slides.pdf](02-lisc-slurm/slides.pdf) | [tutorial.md](02-lisc-slurm/tutorial.md) | [quiz.md](02-lisc-slurm/quiz.md) | [example_job.sh](02-lisc-slurm/example_job.sh), [sleep_job.sh](02-lisc-slurm/sleep_job.sh) |
+| 3 | [slides.html](03-claude-code/slides.html), [slides.pdf](03-claude-code/slides.pdf) | [tutorial.md](03-claude-code/tutorial.md) | [quiz.md](03-claude-code/quiz.md) | [example_CLAUDE.md](03-claude-code/example_CLAUDE.md) |
 
 Example data for all parts: [data/](data/) (all made up, see [data/README.md](data/README.md)).
 
-**How to view the slides:** the slides are single HTML files that work offline. GitHub shows them as code, not as slides. Download the file (or use your copy after `git clone`) and open it in a web browser. Move with the **left** and **right arrow keys**.
+**How to view the slides:** each part has the same slides in two formats.
+
+- `slides.html` is a single HTML file that works offline. GitHub shows it as code, not as slides. Download the file (or use your copy after `git clone`) and open it in a web browser. Move with the **left** and **right arrow keys**.
+- `slides.pdf` is a PDF with one slide per page. GitHub shows it directly in the browser. It is also good for printing or reading on a tablet.
 
 ## Quick start
 
@@ -54,9 +57,9 @@ bioinfo-basics-workshop/
 ├── README.md            this page
 ├── SETUP.md             what to do before the workshop
 ├── data/                small example files used in every part
-├── 01-linux-basics/     Part 1: slides, tutorial, quiz
-├── 02-lisc-slurm/       Part 2: slides, tutorial, quiz, job scripts
-├── 03-claude-code/      Part 3: slides, tutorial, quiz, example CLAUDE.md
+├── 01-linux-basics/     Part 1: slides (HTML and PDF), tutorial, quiz
+├── 02-lisc-slurm/       Part 2: slides (HTML and PDF), tutorial, quiz, job scripts
+├── 03-claude-code/      Part 3: slides (HTML and PDF), tutorial, quiz, example CLAUDE.md
 └── .devcontainer/       settings for GitHub Codespaces
 ```
 
