@@ -1,6 +1,6 @@
 # Part 2 quiz: LiSC and SLURM
 
-9 questions, about 8 minutes. Choose your answer first, then click on "Answer" to check it.
+13 questions, about 11 minutes. Choose your answer first, then click on "Answer" to check it.
 
 ---
 
@@ -147,6 +147,70 @@ A job called `blast_test` that may run for at most 1 hour and 30 minutes, with 4
 <summary>Answer</summary>
 
 **C.** `scancel` cancels a job. `sacct` (B) only shows information about it. Closing VS Code (D) does not stop a job: it keeps running on the compute node.
+
+</details>
+
+---
+
+**10. You work in VS Code with Remote-SSH. Where are the files you edit and the commands you type in its terminal?**
+
+- A) On your laptop, and VS Code sends them to LiSC once a day
+- B) On LiSC. Only the VS Code window is on your laptop.
+- C) On GitHub
+- D) On the compute nodes
+
+<details>
+<summary>Answer</summary>
+
+**B.** Remote-SSH connects the VS Code window to LiSC. The files, the terminal and the commands are all on the LiSC login node. That is why heavy work in the VS Code terminal is still heavy work on the login node.
+
+</details>
+
+---
+
+**11. What is a Git commit?**
+
+- A) Uploading your files to GitHub
+- B) A saved version of the files in your repository, with a short message
+- C) A SLURM job that saves your files
+- D) The nightly backup of your home folder
+
+<details>
+<summary>Answer</summary>
+
+**B.** A commit is one saved version, like a dated page in a lab notebook. It stays in your repository on LiSC. Sending commits to GitHub (A) is a different command: `git push`.
+
+</details>
+
+---
+
+**12. You changed `analysis.sh` and want to save this version with Git. Which commands do you run, in which order?**
+
+- A) `git commit -m "Fix the input path"`, then `git add analysis.sh`
+- B) `git add analysis.sh`, then `git commit -m "Fix the input path"`
+- C) `git init`, then `git log --oneline`
+- D) `git pull`, then `git status`
+
+<details>
+<summary>Answer</summary>
+
+**B.** First `git add` chooses the file, then `git commit` saves the version with a message. With A, the commit comes first, so it has nothing in it. `git status` and `git diff` help you check what changed before you commit.
+
+</details>
+
+---
+
+**13. Which of these is fine to put in a GitHub repository?**
+
+- A) Your job scripts and a short README file
+- B) A file with your LiSC password
+- C) 30 GB of raw sequencing reads
+- D) A table with the names and health data of patients
+
+<details>
+<summary>Answer</summary>
+
+**A.** Scripts and small text files are what Git and GitHub are made for. Never put passwords (B) or personal data (D) on GitHub, not even in a private repository. Big data (C) stays on LiSC: GitHub blocks files larger than 100 MiB.
 
 </details>
 

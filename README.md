@@ -12,7 +12,7 @@ No experience is needed. Bring a laptop (Windows or macOS) with VS Code installe
 |---|---|---|
 | 0:00 to 1:10 | [Part 1: Linux and Bash basics](01-linux-basics/) | Move around folders, look inside and search files, pipes, a tiny script |
 | 1:10 to 1:20 | Break | |
-| 1:20 to 2:10 | [Part 2: LiSC and SLURM](02-lisc-slurm/) | Login and compute nodes, storage, modules, your first cluster job |
+| 1:20 to 2:10 | [Part 2: LiSC and SLURM](02-lisc-slurm/) | Login and compute nodes, storage, modules, your first cluster job, VS Code, Git and GitHub |
 | 2:10 to 2:20 | Break | |
 | 2:20 to 3:00 | [Part 3: Claude Code](03-claude-code/) | Plan mode, permission requests, good requests, an AI-written job that you check |
 

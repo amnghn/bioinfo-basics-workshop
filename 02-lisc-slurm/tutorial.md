@@ -1,6 +1,6 @@
 # Part 2 tutorial: LiSC and SLURM
 
-Time: about 30 minutes. You need the workshop files from Part 1 in `~/bioinfo-basics-workshop`.
+Time: about 40 minutes. You need the workshop files from Part 1 in `~/bioinfo-basics-workshop`.
 
 **How to use this tutorial**
 
@@ -9,7 +9,7 @@ Time: about 30 minutes. You need the workshop files from Part 1 in `~/bioinfo-ba
 - Where you see a **job ID** like `1234567`, use the number that **you** got.
 
 > [!NOTE]
-> **No LiSC account? Do this instead.** Use your Codespace from Part 1. You can read and change the job scripts, and run them with `bash` (see Step 6). You cannot use `module`, `sbatch`, `squeue`, `scancel` or `sacct`, because a Codespace is not a cluster. Read those steps, and look at a neighbour's screen if you can.
+> **No LiSC account? Do this instead.** Use your Codespace from Part 1. You can read and change the job scripts, and run them with `bash` (see Step 6). You cannot use `module`, `sbatch`, `squeue`, `scancel` or `sacct`, because a Codespace is not a cluster. Read those steps, and look at a neighbour's screen if you can. Steps 11 to 13 (VS Code, Git and GitHub) work in a Codespace too, because a Codespace is a VS Code window with Git installed.
 
 ## Contents
 
@@ -23,6 +23,9 @@ Time: about 30 minutes. You need the workshop files from Part 1 in `~/bioinfo-ba
 - [Step 8: Read the output log](#step-8-read-the-output-log)
 - [Step 9: What happened to my job?](#step-9-what-happened-to-my-job)
 - [Step 10: Cancel a job](#step-10-cancel-a-job)
+- [Step 11: VS Code, your window into LiSC](#step-11-vs-code-your-window-into-lisc)
+- [Step 12: Keep a history of your work with Git](#step-12-keep-a-history-of-your-work-with-git)
+- [Step 13: GitHub, your repository online](#step-13-github-your-repository-online)
 - [Exercises](#exercises)
 - [Common problems](#common-problems)
 
@@ -351,6 +354,235 @@ The job is gone from `squeue`, and `sacct` shows the state `CANCELLED`.
 
 You can only cancel your own jobs. Be careful with `scancel -u $USER`: it cancels **all** your jobs at once.
 
+## Step 11: VS Code, your window into LiSC
+
+**VS Code** (Visual Studio Code) is a free **code editor**: a program for writing scripts and other text files. With the **Remote-SSH** extension (an add-on), the VS Code window runs on your laptop, but the files, the terminal and every command are on LiSC. You set this up in [SETUP.md](../SETUP.md#option-a-lisc-with-vs-code).
+
+Why use it instead of only a terminal?
+
+- You see all your folders and files, and open them with a click.
+- The editor is easier than nano: you can use the mouse, copy and paste, and it shows code in colours.
+- The terminal is in the same window, so you can edit a script and run it without switching programs.
+- Extensions add more tools. In Part 3 you add **Claude Code**.
+
+Find these parts of the window:
+
+| Part | Where | What it does |
+|---|---|---|
+| **Remote indicator** | bottom left corner | shows `SSH: lisc` when you are connected to LiSC |
+| **Explorer** | top icon in the bar on the left (two sheets of paper) | shows the folder that is open, with all its files |
+| **Editor** | the big area in the middle | shows the files you open, one tab per file |
+| **Terminal** | bottom; open it with **Terminal > New Terminal** | Bash on LiSC, as in Part 1 |
+
+If the Explorer does not show the workshop folder, use **File > Open Folder...**, choose `bioinfo-basics-workshop` in your home folder, and click **OK**.
+
+The `code` command opens a file in the editor from the VS Code terminal. If the file does not exist yet, you get a new, empty file. Try it in the `practice` folder:
+
+<!-- skip -->
+
+```bash
+cd ~/bioinfo-basics-workshop/practice
+code vscode_test.txt
+```
+
+A new tab called `vscode_test.txt` opens in the editor. Type one line, for example `Hello from VS Code`, and save with **Ctrl+S** (macOS: **Cmd+S**). Then look at the file in the terminal:
+
+```bash
+cat vscode_test.txt
+```
+
+```text
+Hello from VS Code
+```
+
+The editor and the terminal see the same file, because both work on LiSC.
+
+> [!TIP]
+> **Checkpoint:** `cat vscode_test.txt` shows the line you typed in the editor.
+
+## Step 12: Keep a history of your work with Git
+
+You change your scripts all the time. Soon you have `job.sh`, `job_v2.sh` and `job_v2_final.sh`, and you no longer know which one worked. **Git** solves this. It is a **version control** tool: it keeps every saved version of the files in a folder.
+
+- A folder that Git keeps track of is a **repository** (or **repo**). The workshop folder is one: you got it with `git clone` in Part 1.
+- A **commit** is one saved version of your files, with a short message about what you changed. It is like a dated page in a lab notebook.
+
+You will make your own small repository. Make a new folder in `practice` and start a repository there with `git init` ("initialise"):
+
+```bash
+cd ~/bioinfo-basics-workshop/practice
+mkdir my_analysis
+cd my_analysis
+git init -b main
+```
+
+```text
+Initialized empty Git repository in /lisc/home/user/yourname/bioinfo-basics-workshop/practice/my_analysis/.git/
+```
+
+- `-b main` gives the main line of your history the name `main`. GitHub uses the same name.
+- Git keeps its history in a hidden folder called `.git`. Never change or delete it.
+- The workshop repository ignores everything in `practice`, so your new repository and the workshop files do not mix.
+
+Tell Git who you are. Every commit stores this name and email. Use your own name and email address:
+
+```bash
+git config user.name "Your Name"
+git config user.email "your.name@univie.ac.at"
+```
+
+These commands print nothing. Without `--global`, they only change this one repository.
+
+Copy the example job into the folder and ask Git what it sees with `git status`:
+
+```bash
+cp ../../02-lisc-slurm/example_job.sh .
+git status
+```
+
+```text
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	example_job.sh
+
+nothing added to commit but untracked files present (use "git add" to track)
+```
+
+**Untracked** means that Git sees the file, but does not keep its history yet. Saving a version takes two commands:
+
+1. `git add` chooses the files for the next commit.
+2. `git commit -m "..."` saves the version. The text in quotes is the **commit message**: say what you changed.
+
+```bash
+git add example_job.sh
+git commit -m "Add the example job script"
+```
+
+```text
+[main (root-commit) 21a5e8a] Add the example job script
+ 1 file changed, 18 insertions(+)
+ create mode 100644 example_job.sh
+```
+
+`21a5e8a` is the short **ID** of the commit. Yours is different.
+
+Now change the script. Open it in the editor with `code example_job.sh` (or with `nano`), change `--mem=100M` to `--mem=200M`, and save. Git notices the change:
+
+```bash
+git status
+```
+
+```text
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   example_job.sh
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+
+`git diff` shows exactly which lines changed. A line that starts with `-` was removed, and a line that starts with `+` was added:
+
+```bash
+git diff
+```
+
+```text
+diff --git a/example_job.sh b/example_job.sh
+index 14c0793..7bf80ab 100644
+--- a/example_job.sh
++++ b/example_job.sh
+@@ -2,7 +2,7 @@
+ #SBATCH --job-name=count_sequences
+ #SBATCH --time=00:02:00
+ #SBATCH --cpus-per-task=1
+-#SBATCH --mem=100M
++#SBATCH --mem=200M
+ #SBATCH --output=count_sequences_%j.out
+ 
+ # This job counts the sequences in the example FASTA file.
+```
+
+Save this version too, and look at the history with `git log --oneline` (newest first):
+
+```bash
+git add example_job.sh
+git commit -m "Ask for 200 MB of memory"
+git log --oneline
+```
+
+```text
+[main 57b2e4e] Ask for 200 MB of memory
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+57b2e4e Ask for 200 MB of memory
+21a5e8a Add the example job script
+```
+
+VS Code shows the same information with the mouse: the **Source Control** view in the bar on the left lists your changed files, and you can write a commit message there and click **Commit**. If VS Code does not show your new repository, open the `my_analysis` folder with **File > Open Folder...**. More in the [VS Code source control guide](https://code.visualstudio.com/docs/sourcecontrol/overview).
+
+> [!TIP]
+> **Checkpoint:** `git log --oneline` shows your two commits, and `git status` says `nothing to commit, working tree clean`.
+
+## Step 13: GitHub, your repository online
+
+**GitHub** is a website that stores Git repositories. Git is the tool on your computer; GitHub is a place on the internet to keep and share what Git saved. Why use it?
+
+- **Backup:** a copy of your code outside LiSC.
+- **Sharing:** others can download your code with `git clone`, as you did in Part 1.
+- **Working together:** several people can work on the same project and see each other's changes.
+- **Publishing:** many journals ask for the code behind a paper. A GitHub link is a common way to share it.
+
+The workshop folder came from GitHub. Git remembers where it came from: that place is a **remote**, and its usual name is `origin`.
+
+```bash
+cd ~/bioinfo-basics-workshop
+git remote -v
+```
+
+```text
+origin	https://github.com/amnghn/bioinfo-basics-workshop.git (fetch)
+origin	https://github.com/amnghn/bioinfo-basics-workshop.git (push)
+```
+
+If the teacher changes the workshop files later, `git pull` downloads the new version:
+
+```bash
+git pull
+```
+
+```text
+Already up to date.
+```
+
+If there are changes, Git lists the files it updated instead. `git log --oneline` shows the history of the workshop, newest first.
+
+**Put your own repository on GitHub (after the workshop, optional).** You need a free GitHub account.
+
+1. On [github.com](https://github.com), click **New** to make a new repository. Call it `my_analysis`, choose **Private**, and do not add a README. Click **Create repository**.
+2. In your `my_analysis` folder on LiSC, connect it to GitHub and send your commits with `git push` (use your GitHub user name):
+
+   <!-- skip -->
+
+   ```bash
+   git remote add origin https://github.com/yourgithubname/my_analysis.git
+   git push -u origin main
+   ```
+
+3. When Git asks for a password, **do not** type your GitHub password: GitHub does not accept it here. Enter a **personal access token** instead: a long, secret code that you make on GitHub. See [GitHub: personal access tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens).
+
+After that, the usual cycle is: edit, `git add`, `git commit`, and from time to time `git push`.
+
+> [!WARNING]
+> Never put passwords, tokens, personal or patient data, or big data files on GitHub, not even in a private repository. GitHub blocks files larger than 100 MiB ([details](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)). Keep big data on LiSC, and put only your scripts and small results in Git.
+
+> [!TIP]
+> **Checkpoint:** you can explain to your neighbour the difference between Git and GitHub.
+
 ## Exercises
 
 Do the exercises in your `practice` folder, so the workshop files stay unchanged. Click on "Solution" to check your answer.
@@ -440,6 +672,40 @@ grep -c ">" ../data/sequences.fasta
 
 </details>
 
+**Exercise 4. Undo a mistake with Git.** In your `my_analysis` repository, open `example_job.sh` and delete the line `hostname`. Save the file. Use Git to see what changed, and then to get the last saved version back.
+
+<details>
+<summary>Solution</summary>
+
+```bash
+cd ~/bioinfo-basics-workshop/practice/my_analysis
+git status
+git diff
+```
+
+`git status` says `modified:   example_job.sh`, and `git diff` shows the deleted line with a `-`:
+
+```text
+ echo "This job runs on:"
+-hostname
+```
+
+`git restore` throws away the changes since the last commit, so use it with care. Then check:
+
+```bash
+git restore example_job.sh
+git status
+```
+
+```text
+On branch main
+nothing to commit, working tree clean
+```
+
+The line `hostname` is back. This only works for changes you have not committed yet. To go back to an older commit, there are other Git commands: ask a helper, or see the [Git book](https://git-scm.com/book/en/v2).
+
+</details>
+
 ## Common problems
 
 **I cannot connect from home: "Connection refused" or "timed out"**
@@ -463,6 +729,21 @@ The job runs in the folder where you typed `sbatch`. A relative path like `../da
 **The job state is `TIMEOUT` or `OUT_OF_MEMORY`**
 The job needed more time or memory than you asked for. Increase `--time` or `--mem` a little, and submit it again.
 
+**`code: command not found`**
+The `code` command only works in the terminal inside VS Code (**Terminal > New Terminal**), not in a separate SSH terminal or PowerShell window. You can always open a file with a double-click in the Explorer instead.
+
+**Git says `fatal: not a git repository`**
+You are not inside a repository. Go into one first, for example `cd ~/bioinfo-basics-workshop/practice/my_analysis`, and check with `pwd`.
+
+**`git commit` says `no changes added to commit`**
+You forgot `git add`. Run `git add` with the file name first, then `git commit` again.
+
+**My commit shows a strange name or email, or Git says they were "configured automatically"**
+You skipped `git config user.name` and `git config user.email`. Run them now. Your next commits will use the right name.
+
+**`git push` asks for a password, and then fails**
+GitHub does not accept your account password for `git push`. Use a personal access token (see Step 13).
+
 ---
 
-When you are done, try the quiz: [quiz.md](quiz.md). Next part: [Part 3: Claude Code](../03-claude-code/tutorial.md). More help: the [LiSC wiki](https://wiki.lisc.univie.ac.at).
+When you are done, try the quiz: [quiz.md](quiz.md). More about Git: the free [Pro Git book](https://git-scm.com/book/en/v2). Next part: [Part 3: Claude Code](../03-claude-code/tutorial.md). More help: the [LiSC wiki](https://wiki.lisc.univie.ac.at).

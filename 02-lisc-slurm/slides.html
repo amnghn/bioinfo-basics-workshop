@@ -121,6 +121,7 @@
     <li>choose where to keep your files</li>
     <li>switch on software with <code>module load</code></li>
     <li>write, submit and check a small SLURM job</li>
+    <li>say what VS Code, Git and GitHub are, and use them for simple tasks</li>
   </ul>
 </section>
 
@@ -295,7 +296,74 @@ Job finished.</span></pre>
   <p>Always read the log. Error messages are there too.</p>
 </section>
 
-<!-- 13. Summary -->
+<!-- 13. VS Code -->
+<section class="slide">
+  <h2>VS Code: one window for your work</h2>
+  <p><b>VS Code</b> is a free <b>code editor</b>: a program for writing scripts and text files. With the <b>Remote-SSH</b> extension (add-on), it works directly on LiSC.</p>
+  <div class="flow">
+    <div class="node"><b>Your laptop</b><span>the VS Code window</span></div>
+    <div class="arrow">↔</div>
+    <div class="node"><b>LiSC login node</b><span>your files and the terminal</span></div>
+  </div>
+  <ul>
+    <li><b>Explorer</b>: see and open your folders and files with the mouse.</li>
+    <li><b>Editor</b>: easier than nano, with colours. <b>Ctrl+S</b> saves.</li>
+    <li><b>Terminal</b>: the same Bash as before, in the same window.</li>
+  </ul>
+</section>
+
+<!-- 14. Git: what and why -->
+<section class="slide">
+  <h2>Git: a history of your files</h2>
+  <p><b>Git</b> keeps every saved version of the files in a project folder. Such a folder is called a <b>repository</b> (or <b>repo</b>).</p>
+  <p>A <b>commit</b> is one saved version, with a short message about what you changed. Think of a lab notebook with a date on every page.</p>
+  <div class="cols">
+    <div>
+      <p class="accent">Without Git</p>
+<pre>job.sh
+job_v2.sh
+job_v2_final.sh
+job_v2_final_REALLY.sh</pre>
+    </div>
+    <div>
+      <p class="accent">With Git</p>
+      <ul>
+        <li>one file, <code>job.sh</code></li>
+        <li>go back to any old version</li>
+        <li>see what changed, and when</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 15. Git commands -->
+<section class="slide">
+  <h2>Git in six commands</h2>
+  <table>
+    <tr><td><code>git init</code></td><td>start a repository in this folder (once)</td></tr>
+    <tr><td><code>git status</code></td><td>what changed since the last commit?</td></tr>
+    <tr><td><code>git diff</code></td><td>show the changed lines</td></tr>
+    <tr><td><code>git add job.sh</code></td><td>put this file in the next commit</td></tr>
+    <tr><td><code>git commit -m "..."</code></td><td>save a version, with a message in the quotes</td></tr>
+    <tr><td><code>git log --oneline</code></td><td>list all commits</td></tr>
+  </table>
+  <p>The usual cycle: <b>edit</b> a file → <code>git add</code> → <code>git commit</code></p>
+</section>
+
+<!-- 16. GitHub -->
+<section class="slide">
+  <h2>GitHub: your repository online</h2>
+  <p><b>GitHub</b> is a website that stores Git repositories. Git is the tool, GitHub is a place to keep and share the results.</p>
+  <table>
+    <tr><td><code>git clone</code></td><td>download a repository (you did this in Part 1)</td></tr>
+    <tr><td><code>git pull</code></td><td>get the newest version of it</td></tr>
+    <tr><td><code>git push</code></td><td>send your commits to GitHub</td></tr>
+  </table>
+  <p>Why: a backup outside LiSC, easy sharing and working together.</p>
+  <div class="warn">Never put passwords, personal data or big data files on GitHub.</div>
+</section>
+
+<!-- 17. Summary -->
 <section class="slide">
   <h2>Summary</h2>
   <ul>
@@ -305,8 +373,9 @@ Job finished.</span></pre>
     <li>A job script = <code>#!/bin/bash</code> + <code>#SBATCH</code> lines + your commands.</li>
     <li><code>sbatch</code>, <code>squeue -u $USER</code>, <code>scancel</code>, <code>sacct</code></li>
     <li>Read the <code>.out</code> log file.</li>
+    <li>VS Code edits LiSC files. Git saves versions. GitHub stores them.</li>
   </ul>
-  <p class="big accent">Now open the tutorial: 02-lisc-slurm/tutorial.md</p>
+  <p class="big accent" style="margin-bottom:0">Now open the tutorial: 02-lisc-slurm/tutorial.md</p>
 </section>
 
 <div class="nav">
