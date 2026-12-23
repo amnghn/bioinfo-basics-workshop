@@ -276,7 +276,7 @@ ls
 ```
 
 ```text
-count_sequences_1234567.err  count_sequences_1234567.out  example_job.sh  quiz.md  sleep_job.sh  slides.html  slides.pdf  tutorial.md
+count_sequences_1234567.err  count_sequences_1234567.out  example_job.sh  quiz.md  sleep_job.sh  slides.pdf  tutorial.md
 ```
 
 Read the log file. Type `cat count` and press **Tab**: Bash completes the name up to the dot, because two files fit. Then type `out` and press **Enter**.

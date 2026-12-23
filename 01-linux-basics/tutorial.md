@@ -181,7 +181,7 @@ ls ../01-linux-basics
 ```
 
 ```text
-quiz.md  slides.html  slides.pdf  tutorial.md
+quiz.md  slides.pdf  tutorial.md
 ```
 
 Now go back to the main workshop folder. **All the next steps start from here.**

@@ -4,7 +4,7 @@ The teaching materials of this workshop are licensed under the **Creative Common
 
 This covers:
 
-- the slides (`*/slides.html` and `*/slides.pdf`), the tutorials (`*/tutorial.md`) and the quizzes (`*/quiz.md`);
+- the slides (`*/slides.pdf`), the tutorials (`*/tutorial.md`) and the quizzes (`*/quiz.md`);
 - `README.md`, `SETUP.md` and `03-claude-code/example_CLAUDE.md`;
 - the made-up example data in `data/`.
 
