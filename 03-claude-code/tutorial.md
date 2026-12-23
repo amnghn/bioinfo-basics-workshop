@@ -11,7 +11,7 @@ Time: about 23 minutes. You need the workshop files in `~/bioinfo-basics-worksho
 > [!NOTE]
 > **No paid Claude plan?** Claude Code needs a paid Claude plan or a Claude Console account (see [Step 1](#step-1-open-claude-code)). If you do not have one, sit with a neighbour and work together: you read the requests and check the results, they type. Or watch the demo on the screen. You can still do Steps 5, 7 and 8 yourself in the terminal.
 >
-> **No LiSC account?** You can try the same steps in your Codespace if you have a Claude plan [TODO: check: installing the Claude Code extension in a Codespace]. At the end, run the job script with `bash` instead of `sbatch`.
+> **No LiSC account?** You can do the same steps in your Codespace if you have a Claude plan: install the Claude Code extension there in the same way. At the end, run the job script with `bash` instead of `sbatch`.
 
 ## Contents
 
@@ -34,7 +34,7 @@ Time: about 23 minutes. You need the workshop files in `~/bioinfo-basics-worksho
 
 1. In VS Code, connected to LiSC, open the **Extensions** view: click the four squares on the left, or press **Ctrl+Shift+X** (macOS: **Cmd+Shift+X**).
 2. Search for **Claude Code**. Choose the one by **Anthropic**.
-3. Click **Install**. If VS Code offers to install it "in SSH: ..." (on LiSC), choose that. [TODO: check the exact button text in a Remote-SSH window]
+3. Click **Install**.
 
 **Open the Claude Code panel:**
 

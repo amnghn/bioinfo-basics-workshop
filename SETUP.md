@@ -32,8 +32,8 @@ LiSC is the Life Science Compute Cluster of the University of Vienna. You need y
 
 LiSC only accepts connections from certain networks.
 
-- **On the network of the University of Vienna** (or another LiSC member institution): you can connect straight away. [TODO: check: does eduroam count?]
-- **From home or elsewhere:** switch on the university **VPN** first ([UniVPN](https://zid.univie.ac.at/en/vpn/)). A VPN ("virtual private network") makes your laptop look as if it is inside the university network. Or ask LiSC for temporary access, as described on the [LiSC firewall help page](https://wiki.lisc.univie.ac.at/access/gettingstarted/firewall). Temporary access lasts 12 hours. [TODO: check: the address of the page where you request temporary access]
+- **On the network of the University of Vienna** (or another LiSC member institution): you can connect straight away. This includes **eduroam** at the University of Vienna.
+- **From home or elsewhere:** switch on the university **VPN** first ([UniVPN](https://zid.univie.ac.at/en/vpn/)). A VPN ("virtual private network") makes your laptop look as if it is inside the university network. Or unlock your connection on the [LiSC firewall page](https://lisc.univie.ac.at/firewall/). This temporary access lasts 12 hours. More details: [LiSC firewall help](https://wiki.lisc.univie.ac.at/access/gettingstarted/firewall).
 
 ### A3. Connect with a terminal
 
@@ -135,7 +135,7 @@ Personal GitHub accounts get some free Codespace hours every month. That is more
 Notes:
 
 - In the tutorials, you still run `git clone` in Part 1, Step 2. This gives you the same folder `~/bioinfo-basics-workshop` that everyone else has.
-- `man` may not work in a Codespace. Use `--help` instead (for example `ls --help`). [TODO: check in a real Codespace]
+- `man` does not work in a Codespace. Use `--help` instead (for example `ls --help`).
 
 ## Claude Code (optional)
 
@@ -144,7 +144,7 @@ You need this only for Part 3. **Claude Code** is an AI assistant from the compa
 If you have a plan, set it up before the workshop:
 
 1. Connect VS Code to LiSC ([A5](#a5-connect-vs-code-to-lisc)) and open the **Extensions** view.
-2. Search for **Claude Code** by **Anthropic** and install it. If VS Code offers to install it on LiSC ("in SSH: lisc"), choose that. [TODO: check the exact button text]
+2. Search for **Claude Code** by **Anthropic** and click **Install**.
 3. Open any file, then click the **Claude icon** (an orange starburst) at the top right of the editor.
 4. Click **Claude.ai subscription** (or **Anthropic Console**) and finish signing in in your browser.
 

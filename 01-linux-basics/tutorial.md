@@ -562,7 +562,7 @@ Usage: ls [OPTION]... [FILE]...
 List information about the FILEs (the current directory by default).
 ```
 
-`man` opens the full **manual** for a command. It works like `less`: use the arrow keys, and press **q** to quit.
+`man` opens the full **manual** for a command. It works like `less`: use the arrow keys, and press **q** to quit. (`man` does not work in a Codespace. There, use `--help`.)
 
 <!-- skip -->
 ```bash

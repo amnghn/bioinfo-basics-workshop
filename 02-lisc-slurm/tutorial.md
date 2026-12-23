@@ -797,7 +797,7 @@ The line `hostname` is back. This only works for changes you have not committed 
 ## Common problems
 
 **I cannot connect from home: "Connection refused" or "timed out"**
-LiSC only accepts connections from the networks of its member institutions, such as the University of Vienna. From outside, switch on the university VPN ([UniVPN](https://zid.univie.ac.at/en/vpn/)) first. Or ask LiSC for temporary access (12 hours), as described on the [LiSC firewall help page](https://wiki.lisc.univie.ac.at/access/gettingstarted/firewall).
+LiSC only accepts connections from the networks of its member institutions, such as the University of Vienna. From outside, switch on the university VPN ([UniVPN](https://zid.univie.ac.at/en/vpn/)) first. Or unlock your connection for 12 hours on the [LiSC firewall page](https://lisc.univie.ac.at/firewall/) ([help](https://wiki.lisc.univie.ac.at/access/gettingstarted/firewall)). At the University of Vienna, eduroam works without VPN.
 
 **`module: command not found` or `sbatch: command not found`**
 You are probably not on LiSC (for example, you are in a Codespace or a terminal on your laptop). Check with `hostname`.
