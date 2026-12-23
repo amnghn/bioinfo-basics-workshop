@@ -57,7 +57,6 @@ bioinfo-basics-workshop/
 ├── 01-linux-basics/     Part 1: slides, tutorial, quiz
 ├── 02-lisc-slurm/       Part 2: slides, tutorial, quiz, job scripts
 ├── 03-claude-code/      Part 3: slides, tutorial, quiz, example CLAUDE.md
-├── instructor/          notes for the teacher (timing, tips, change log)
 └── .devcontainer/       settings for GitHub Codespaces
 ```
 

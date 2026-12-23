@@ -12,3 +12,6 @@ _test*/
 
 # Instructor's build prompt (kept locally, not shared)
 workshop_prompt_for_claude_code.md
+
+# Instructor's own notes, plan and logs (kept locally, never shared)
+instructor/

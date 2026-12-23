@@ -90,7 +90,7 @@ ls
 ```
 
 ```text
-01-linux-basics  02-lisc-slurm  03-claude-code  data  instructor  README.md  SETUP.md
+01-linux-basics  02-lisc-slurm  03-claude-code  data  README.md  SETUP.md
 ```
 
 The order of the names may be a little different on your computer.
@@ -125,7 +125,7 @@ ls -a
 ```
 
 ```text
-.  ..  01-linux-basics  02-lisc-slurm  03-claude-code  data  .devcontainer  .git  .gitignore  instructor  README.md  SETUP.md
+.  ..  01-linux-basics  02-lisc-slurm  03-claude-code  data  .devcontainer  .git  .gitignore  README.md  SETUP.md
 ```
 
 Two names are special:
